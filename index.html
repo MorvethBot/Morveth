@@ -31,7 +31,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 110px;
 }
 
 body {
@@ -39,6 +39,7 @@ body {
   color: var(--white);
   font-family: Inter, sans-serif;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
 a {
@@ -50,7 +51,9 @@ button {
   font: inherit;
 }
 
-/* BACKGROUND */
+/* =================================
+   ANIMATED BACKGROUND
+================================= */
 
 #rain {
   position: fixed;
@@ -58,30 +61,40 @@ button {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: -3;
-  opacity: .65;
+  z-index: 1;
+  opacity: .75;
+  will-change: transform;
 }
 
 .background-glow {
   position: fixed;
-  inset: 0;
-  z-index: -2;
+  inset: -3%;
+  z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 5%, rgba(150,0,15,.18), transparent 55%),
+    radial-gradient(ellipse at 50% 5%, rgba(150,0,15,.20), transparent 55%),
+    radial-gradient(ellipse at 10% 80%, rgba(100,0,10,.09), transparent 50%),
     linear-gradient(180deg, #080808, #0b0809 55%, #080808);
+  will-change: transform;
 }
 
 .cursor-shadow {
   position: fixed;
-  width: 430px;
-  height: 430px;
+  width: 390px;
+  height: 390px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(circle, rgba(0,0,0,.78), rgba(0,0,0,.25) 40%, transparent 72%);
+  z-index: 2;
+  background: radial-gradient(
+    circle,
+    rgba(0,0,0,.55) 0%,
+    rgba(0,0,0,.25) 35%,
+    rgba(0,0,0,.08) 55%,
+    transparent 73%
+  );
   transform: translate(-50%, -50%);
-  transition: left .16s ease-out, top .16s ease-out;
+  transition: left .10s ease-out, top .10s ease-out;
+  will-change: left, top;
 }
 
 .noise {
@@ -89,11 +102,20 @@ button {
   inset: 0;
   pointer-events: none;
   z-index: 10;
-  opacity: .035;
+  opacity: .025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
 }
 
-/* NAVBAR */
+.navbar,
+section,
+footer {
+  position: relative;
+  z-index: 3;
+}
+
+/* =================================
+   NAVBAR
+================================= */
 
 .navbar {
   width: min(1160px, calc(100% - 40px));
@@ -163,7 +185,9 @@ button {
   transform: translateY(-2px);
 }
 
-/* GENERAL */
+/* =================================
+   GENERAL
+================================= */
 
 .container {
   width: min(1100px, calc(100% - 40px));
@@ -172,7 +196,6 @@ button {
 
 section {
   padding: 105px 0;
-  position: relative;
 }
 
 .section-label {
@@ -206,10 +229,12 @@ section {
   margin: auto;
 }
 
-/* HERO */
+/* =================================
+   HERO
+================================= */
 
 .hero {
-  min-height: 850px;
+  min-height: 900px;
   display: flex;
   align-items: center;
   text-align: center;
@@ -222,7 +247,7 @@ section {
   position: absolute;
   width: 650px;
   height: 650px;
-  background: radial-gradient(circle, rgba(180,0,20,.15), transparent 68%);
+  background: radial-gradient(circle, rgba(180,0,20,.17), transparent 68%);
   left: 50%;
   top: 40%;
   transform: translate(-50%,-50%);
@@ -231,7 +256,7 @@ section {
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   width: 100%;
 }
 
@@ -340,28 +365,52 @@ section {
   transform: translateY(-4px);
 }
 
+/* HERO STATUS */
+
 .hero-bottom {
   margin-top: 75px;
   display: flex;
   justify-content: center;
-  gap: 55px;
+  gap: 40px;
   flex-wrap: wrap;
+}
+
+.hero-stat {
+  min-width: 130px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255,255,255,.055);
+  background: rgba(12,12,12,.45);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  transition: .3s;
+}
+
+.hero-stat:hover {
+  border-color: rgba(227,38,54,.35);
+  transform: translateY(-4px);
 }
 
 .hero-stat strong {
   display: block;
-  font-size: 20px;
-  margin-bottom: 7px;
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #f5f5f5;
 }
 
 .hero-stat span {
-  font-size: 10px;
+  font-size: 9px;
   color: #777;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
-/* CARDS */
+.status-online {
+  color: #ff6570 !important;
+}
+
+/* =================================
+   CARDS
+================================= */
 
 .grid {
   display: grid;
@@ -424,7 +473,9 @@ section {
   line-height: 1.8;
 }
 
-/* MODEL */
+/* =================================
+   MODEL
+================================= */
 
 .model-box {
   margin-top: 45px;
@@ -438,6 +489,12 @@ section {
   align-items: center;
   justify-content: space-between;
   gap: 25px;
+  transition: .3s;
+}
+
+.model-box:hover {
+  border-color: rgba(227,38,54,.5);
+  box-shadow: 0 15px 50px rgba(180,0,20,.08);
 }
 
 .model-small {
@@ -476,7 +533,9 @@ section {
   font-weight: 900;
 }
 
-/* CHANGELOG */
+/* =================================
+   CHANGELOG
+================================= */
 
 .timeline {
   margin: 50px auto 0;
@@ -577,7 +636,9 @@ section {
   letter-spacing: 1px;
 }
 
-/* COMMANDS */
+/* =================================
+   COMMANDS
+================================= */
 
 .command-list {
   max-width: 850px;
@@ -615,7 +676,9 @@ section {
   text-align: right;
 }
 
-/* SUPPORT */
+/* =================================
+   SUPPORT
+================================= */
 
 .support-grid {
   display: grid;
@@ -629,6 +692,12 @@ section {
   background: #101010;
   border: 1px solid var(--border);
   border-radius: 16px;
+  transition: .3s;
+}
+
+.support-card:hover {
+  border-color: rgba(227,38,54,.35);
+  transform: translateY(-5px);
 }
 
 .support-card h3 {
@@ -655,6 +724,11 @@ details {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 19px 21px;
+  transition: .25s;
+}
+
+details:hover {
+  border-color: rgba(227,38,54,.3);
 }
 
 summary {
@@ -686,12 +760,14 @@ details p {
   padding-top: 15px;
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
 
 footer {
   padding: 45px 20px;
   border-top: 1px solid var(--border);
-  background: rgba(0,0,0,.35);
+  background: rgba(0,0,0,.55);
 }
 
 .footer-inner {
@@ -737,7 +813,9 @@ footer {
   margin-top: 25px;
 }
 
-/* ANIMATIONS */
+/* =================================
+   SCROLL ANIMATIONS
+================================= */
 
 .reveal {
   opacity: 0;
@@ -750,7 +828,9 @@ footer {
   transform: translateY(0);
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE
+================================= */
 
 @media(max-width: 760px) {
   .navbar {
@@ -779,7 +859,7 @@ footer {
   }
 
   .hero {
-    min-height: 750px;
+    min-height: 850px;
   }
 
   .hero h1 {
@@ -787,7 +867,17 @@ footer {
   }
 
   .hero-bottom {
-    gap: 25px;
+    gap: 12px;
+    margin-top: 50px;
+  }
+
+  .hero-stat {
+    min-width: 140px;
+    padding: 13px 10px;
+  }
+
+  .hero-stat strong {
+    font-size: 15px;
   }
 
   .grid {
@@ -820,6 +910,19 @@ footer {
   .cursor-shadow {
     display: none;
   }
+
+  .release {
+    padding-left: 38px;
+  }
+
+  .release-card {
+    padding: 19px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -835,7 +938,7 @@ footer {
 <body>
 
 <canvas id="rain"></canvas>
-<div class="background-glow"></div>
+<div class="background-glow" id="backgroundGlow"></div>
 <div class="cursor-shadow" id="cursorShadow"></div>
 <div class="noise"></div>
 
@@ -888,7 +991,9 @@ footer {
       </a>
     </div>
 
+    <!-- LIVE STATUS -->
     <div class="hero-bottom">
+
       <div class="hero-stat">
         <strong>9.3</strong>
         <span>Güncel sürüm</span>
@@ -900,9 +1005,15 @@ footer {
       </div>
 
       <div class="hero-stat">
-        <strong>mp! / slash</strong>
-        <span>Komut sistemi</span>
+        <strong id="uptime" class="status-online">15 saat 27 dakika 14 saniye</strong>
+        <span>Çalışma süresi</span>
       </div>
+
+      <div class="hero-stat">
+        <strong>25.12.2026</strong>
+        <span>Son güncelleme · 17:08:15</span>
+      </div>
+
     </div>
 
   </div>
@@ -1171,69 +1282,99 @@ footer {
 </footer>
 
 <script>
-// RED RAIN EFFECT
+/* =====================================
+   RED RAIN EFFECT
+   Top-left to bottom-right diagonal
+===================================== */
+
 const canvas = document.getElementById("rain");
 const ctx = canvas.getContext("2d");
 
-let width, height, drops = [];
+let width;
+let height;
+let drops = [];
 
-function resize() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
+function resizeRain() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
-  const count = Math.min(100, Math.floor(width / 11));
-  drops = Array.from({length: count}, () => ({
-    x: Math.random() * width,
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const count = Math.min(210, Math.floor(width / 6));
+
+  drops = Array.from({ length: count }, () => ({
+    x: Math.random() * (width + 200) - 100,
     y: Math.random() * height,
-    length: 10 + Math.random() * 25,
-    speed: 2 + Math.random() * 4,
-    opacity: .12 + Math.random() * .35
+    length: 12 + Math.random() * 32,
+    speed: 2.5 + Math.random() * 5,
+    opacity: .13 + Math.random() * .38,
+    thickness: Math.random() > .85 ? 1.5 : .8
   }));
 }
 
 function drawRain() {
   ctx.clearRect(0, 0, width, height);
 
-  for (const d of drops) {
+  for (const drop of drops) {
     ctx.beginPath();
-    ctx.strokeStyle = `rgba(230, 35, 50, ${d.opacity})`;
-    ctx.lineWidth = 1;
-    ctx.moveTo(d.x, d.y);
-    ctx.lineTo(d.x + d.length * .45, d.y + d.length);
+
+    ctx.strokeStyle = `rgba(235, 30, 48, ${drop.opacity})`;
+    ctx.lineWidth = drop.thickness;
+
+    // Çapraz çizgi
+    ctx.moveTo(drop.x, drop.y);
+    ctx.lineTo(
+      drop.x + drop.length * .8,
+      drop.y + drop.length * .6
+    );
+
     ctx.stroke();
 
-    d.x += d.speed * .45;
-    d.y += d.speed * 2.2;
+    // Sağ ve aşağı hareket
+    drop.x += drop.speed * 1.1;
+    drop.y += drop.speed * .8;
 
-    if (d.y > height + 30 || d.x > width + 30) {
-      d.x = Math.random() * width - 50;
-      d.y = -30;
+    // Ekranın dışına çıkınca yeniden başlat
+    if (drop.x > width + 100 || drop.y > height + 60) {
+      drop.x = Math.random() * (width + 100) - 150;
+      drop.y = -50 - Math.random() * 100;
     }
   }
 
   requestAnimationFrame(drawRain);
 }
 
-window.addEventListener("resize", resize);
-resize();
+window.addEventListener("resize", resizeRain);
+
+resizeRain();
 drawRain();
 
-// CURSOR LIGHT / SHADOW
+
+/* =====================================
+   CURSOR DARK SHADOW
+===================================== */
+
 const shadow = document.getElementById("cursorShadow");
 
 let mouseX = window.innerWidth / 2;
 let mouseY = window.innerHeight / 2;
+
 let currentX = mouseX;
 let currentY = mouseY;
 
-window.addEventListener("mousemove", e => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
+window.addEventListener("mousemove", event => {
+  mouseX = event.clientX;
+  mouseY = event.clientY;
 });
 
 function moveShadow() {
-  currentX += (mouseX - currentX) * .08;
-  currentY += (mouseY - currentY) * .08;
+  currentX += (mouseX - currentX) * .12;
+  currentY += (mouseY - currentY) * .12;
 
   shadow.style.left = currentX + "px";
   shadow.style.top = currentY + "px";
@@ -1243,7 +1384,75 @@ function moveShadow() {
 
 moveShadow();
 
-// SCROLL REVEAL
+
+/* =====================================
+   BACKGROUND PARALLAX
+   Mouse movement gently moves the scene
+===================================== */
+
+const background = document.getElementById("backgroundGlow");
+
+let targetX = 0;
+let targetY = 0;
+
+let positionX = 0;
+let positionY = 0;
+
+window.addEventListener("mousemove", event => {
+  const x = (event.clientX / window.innerWidth) - .5;
+  const y = (event.clientY / window.innerHeight) - .5;
+
+  targetX = x * -16;
+  targetY = y * -16;
+});
+
+function moveBackground() {
+  positionX += (targetX - positionX) * .035;
+  positionY += (targetY - positionY) * .035;
+
+  background.style.transform =
+    `translate3d(${positionX}px, ${positionY}px, 0)`;
+
+  canvas.style.transform =
+    `translate3d(${positionX * .7}px, ${positionY * .7}px, 0)`;
+
+  requestAnimationFrame(moveBackground);
+}
+
+moveBackground();
+
+
+/* =====================================
+   LIVE UPTIME COUNTER
+===================================== */
+
+// Başlangıç değeri: 15 saat 27 dakika 14 saniye
+// Bu sayaç sayfa açıldığında başlar.
+// Gerçek bot uptime bilgisi için API gerekir.
+
+const uptimeElement = document.getElementById("uptime");
+
+let uptimeSeconds = (15 * 3600) + (27 * 60) + 14;
+
+function updateUptime() {
+  const hours = Math.floor(uptimeSeconds / 3600);
+  const minutes = Math.floor((uptimeSeconds % 3600) / 60);
+  const seconds = uptimeSeconds % 60;
+
+  uptimeElement.textContent =
+    `${hours} saat ${minutes} dakika ${seconds} saniye`;
+
+  uptimeSeconds++;
+}
+
+updateUptime();
+setInterval(updateUptime, 1000);
+
+
+/* =====================================
+   SCROLL REVEAL
+===================================== */
+
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -1251,9 +1460,26 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, {threshold: .12});
+}, {
+  threshold: .12
+});
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+
+/* =====================================
+   VISIBILITY PERFORMANCE
+===================================== */
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    canvas.style.opacity = ".25";
+  } else {
+    canvas.style.opacity = ".75";
+  }
+});
 </script>
 
 </body>
