@@ -5,249 +5,620 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Morpeth - Discord sunucuları için gelişmiş bot.">
-<title>Morpeth | Discord Bot</title>
+<meta name="description" content="Morpeth - Yeni nesil Discord botu.">
+<link rel="icon" type="image/webp" href="morpeth-logo.webp">
+<title>Morpeth — Discord Bot</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#080808;
-  --red:#ff303b;
-  --text:#f7f4f4;
-  --muted:#999294;
-  --line:rgba(255,255,255,.09);
+ --bg:#080808;
+ --panel:#111010;
+ --red:#ff202b;
+ --red2:#a90012;
+ --text:#f7f4f4;
+ --muted:#999294;
+ --line:rgba(255,255,255,.09);
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:"DM Sans",sans-serif;overflow-x:hidden;
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:"DM Sans",sans-serif;
+ overflow-x:hidden;
 }
+
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
  background:
- radial-gradient(ellipse at 50% 5%,rgba(255,35,49,.15),transparent 42%),
- linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
- linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
- background-size:auto,48px 48px,48px 48px;
- mask-image:linear-gradient(to bottom,black,transparent 85%);
+ radial-gradient(ellipse at 50% 5%,#ff202b22,transparent 45%),
+ linear-gradient(#ffffff08 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+ background-size:auto,55px 55px,55px 55px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
 }
-a{color:inherit;text-decoration:none}
+
+a{text-decoration:none;color:inherit}
 .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+
 .nav{
- height:82px;display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid var(--line);position:relative;z-index:5;
+ height:82px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ position:relative;
+ z-index:10;
 }
+
 .brand{
- display:flex;align-items:center;gap:12px;
- font:700 22px "Space Grotesk";letter-spacing:-.7px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font:700 22px "Space Grotesk";
+ letter-spacing:1px;
 }
-.brand-mark{
- width:38px;height:38px;border-radius:12px;display:grid;
- place-items:center;background:linear-gradient(145deg,#ff4650,#9d0713);
- box-shadow:0 0 28px #ff303b40;font:800 22px "Space Grotesk";
+
+.brand img{
+ width:43px;
+ height:43px;
+ object-fit:cover;
+ border-radius:12px;
 }
-.links{display:flex;gap:32px;color:#c0b9bb;font-size:13px}
-.links a{transition:.2s}
-.links a:hover{color:white}
-.nav-cta,.btn{
- display:inline-flex;align-items:center;justify-content:center;gap:9px;
- border-radius:10px;padding:12px 18px;font-weight:700;font-size:13px;
- transition:.25s;border:1px solid transparent;
+
+.links{
+ display:flex;
+ gap:30px;
+ color:#bbb;
+ font-size:13px;
 }
-.nav-cta,.btn.primary{
- background:var(--red);color:white;box-shadow:0 8px 28px #ff303b25;
+
+.links a:hover{color:var(--red)}
+
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:9px;
+ padding:13px 19px;
+ border-radius:10px;
+ font-size:13px;
+ font-weight:700;
+ transition:.3s;
+ cursor:pointer;
 }
-.nav-cta:hover,.btn.primary:hover{
- transform:translateY(-3px);box-shadow:0 12px 35px #ff303b50;
- background:#ff4650;
+
+.primary{
+ background:var(--red);
+ color:white;
+ box-shadow:0 5px 30px #ff202b35;
 }
-.btn.secondary{
- border-color:var(--line);background:#ffffff06;color:#eee;
+
+.primary:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 35px #ff202b70;
 }
-.btn.secondary:hover{
- border-color:#ff303b80;background:#ff303b12;transform:translateY(-3px);
+
+.secondary{
+ border:1px solid var(--line);
+ background:#ffffff08;
 }
+
+.secondary:hover{
+ border-color:var(--red);
+ transform:translateY(-3px);
+}
+
 .hero{
- min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;
- align-items:center;gap:40px;padding:82px 0 95px;
+ min-height:690px;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;
+ gap:40px;
+ padding:80px 0;
 }
+
 .eyebrow{
- display:inline-flex;align-items:center;gap:9px;color:#ff737b;
- background:#ff303b12;border:1px solid #ff303b35;
- padding:8px 12px;border-radius:99px;font-size:11px;
- font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ color:#ff737b;
+ background:#ff202b15;
+ border:1px solid #ff202b40;
+ padding:9px 13px;
+ border-radius:30px;
+ font-size:11px;
+ letter-spacing:1px;
+ font-weight:700;
 }
+
 .pulse{
- width:7px;height:7px;border-radius:50%;background:#ff4650;
- box-shadow:0 0 12px #ff4650;animation:pulse 1.7s infinite;
+ width:7px;
+ height:7px;
+ background:var(--red);
+ border-radius:50%;
+ box-shadow:0 0 15px var(--red);
+ animation:pulse 1.5s infinite;
 }
+
 h1{
- font:700 clamp(54px,7vw,88px)/.99 "Space Grotesk";
- letter-spacing:-5px;margin:26px 0 22px;
+ font:700 clamp(54px,7vw,86px)/1 "Space Grotesk";
+ letter-spacing:-4px;
+ margin:25px 0;
 }
-h1 span{color:var(--red);text-shadow:0 0 38px #ff303b40}
+
+h1 span{
+ color:var(--red);
+ text-shadow:0 0 40px #ff202b55;
+}
+
 .hero p{
- max-width:520px;color:var(--muted);font-size:16px;
- line-height:1.8;margin:0 0 30px;
+ color:var(--muted);
+ line-height:1.8;
+ max-width:510px;
+ font-size:15px;
 }
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.stats{display:flex;gap:30px;margin-top:48px}
-.stat strong{font:700 23px "Space Grotesk";display:block}
-.stat small{color:#817a7c;font-size:11px}
+
+.actions{
+ display:flex;
+ gap:13px;
+ margin-top:30px;
+ flex-wrap:wrap;
+}
+
+.stats{
+ display:flex;
+ gap:35px;
+ margin-top:45px;
+}
+
+.stat strong{
+ display:block;
+ font:700 23px "Space Grotesk";
+}
+
+.stat small{
+ color:var(--muted);
+ font-size:11px;
+}
+
 .visual{
- position:relative;display:grid;place-items:center;min-height:450px;
+ position:relative;
+ display:grid;
+ place-items:center;
+ min-height:460px;
 }
+
 .orb{
- position:absolute;width:360px;height:360px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#ff5660 0,#c10f1d 24%,#35070c 57%,transparent 72%);
- filter:blur(2px);opacity:.7;animation:float 6s ease-in-out infinite;
+ position:absolute;
+ width:340px;
+ height:340px;
+ border-radius:50%;
+ background:radial-gradient(circle,#ff202b70,#92000e25 50%,transparent 72%);
+ filter:blur(15px);
+ animation:float 6s infinite ease-in-out;
 }
+
 .ring{
- position:absolute;width:410px;height:410px;border:1px solid #ff465044;
- border-radius:50%;animation:spin 24s linear infinite;
+ position:absolute;
+ width:410px;
+ height:410px;
+ border:1px solid #ff202b55;
+ border-radius:50%;
+ animation:spin 25s linear infinite;
 }
-.ring:before,.ring:after{
- content:"";position:absolute;width:8px;height:8px;background:#ff4650;
- border-radius:50%;box-shadow:0 0 18px #ff4650;
+
+.ring:before{
+ content:"";
+ position:absolute;
+ top:40px;
+ left:60px;
+ width:9px;
+ height:9px;
+ background:var(--red);
+ border-radius:50%;
+ box-shadow:0 0 20px var(--red);
 }
-.ring:before{top:48px;left:54px}
-.ring:after{bottom:72px;right:18px}
+
 .bot-card{
- position:relative;width:min(370px,90%);padding:25px;border-radius:22px;
- border:1px solid #ffffff1c;
- background:linear-gradient(145deg,#211719ef,#0d0c0d);
- box-shadow:0 35px 100px #000,0 0 70px #ff303b20;
- backdrop-filter:blur(20px);animation:float 5s ease-in-out infinite;
+ position:relative;
+ width:min(365px,90%);
+ padding:27px;
+ border:1px solid #ffffff20;
+ border-radius:23px;
+ background:linear-gradient(145deg,#201416,#0c0b0b);
+ box-shadow:0 30px 100px #000,0 0 65px #ff202b20;
+ animation:float 5s infinite ease-in-out;
 }
+
 .card-top{
- display:flex;align-items:center;justify-content:space-between;
- color:#aaa;font-size:11px;
+ display:flex;
+ justify-content:space-between;
+ font-size:10px;
+ color:#aaa;
 }
-.live{color:#ff777e}
+
+.live{color:#ff626c}
+
 .bot-avatar{
- width:76px;height:76px;border-radius:23px;margin:27px auto 14px;
- display:grid;place-items:center;background:linear-gradient(145deg,#ff4c56,#8c0712);
- font:800 42px "Space Grotesk";box-shadow:0 10px 40px #ff303b40;
+ width:115px;
+ height:115px;
+ margin:28px auto 16px;
+ border-radius:27px;
+ overflow:hidden;
+ box-shadow:0 0 40px #ff202b45;
 }
-.bot-name{text-align:center;font:700 25px "Space Grotesk"}
-.bot-sub{text-align:center;color:#938b8d;font-size:12px;margin-top:5px}
+
+.bot-avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.bot-name{
+ text-align:center;
+ font:700 27px "Space Grotesk";
+}
+
+.bot-sub{
+ text-align:center;
+ color:#999;
+ font-size:12px;
+ margin-top:5px;
+}
+
 .status{
- display:flex;justify-content:center;gap:8px;align-items:center;
- margin:18px 0 22px;color:#c8c0c1;font-size:11px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ margin:20px 0;
+ font-size:11px;
+ color:#ccc;
 }
+
 .status i{
- width:7px;height:7px;background:#45d483;border-radius:50%;
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#45d483;
  box-shadow:0 0 12px #45d483;
 }
-.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+.mini-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+}
+
 .mini{
- background:#ffffff08;border:1px solid #ffffff0c;padding:12px 6px;
- text-align:center;border-radius:10px;
+ padding:13px 5px;
+ text-align:center;
+ background:#ffffff08;
+ border:1px solid #ffffff10;
+ border-radius:10px;
 }
-.mini b{display:block;font:700 17px "Space Grotesk"}
-.mini span{font-size:9px;color:#8f8789}
-.section{padding:92px 0}
-.section-head{text-align:center;max-width:650px;margin:0 auto 45px}
+
+.mini b{
+ display:block;
+ font:700 16px "Space Grotesk";
+}
+
+.mini span{
+ font-size:9px;
+ color:#999;
+}
+
+.section{padding:90px 0}
+
+.section-head{
+ text-align:center;
+ max-width:650px;
+ margin:0 auto 45px;
+}
+
 .kicker{
- color:var(--red);font-size:11px;font-weight:800;
- letter-spacing:2px;text-transform:uppercase;
+ color:var(--red);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
 }
-.section h2{
- font:700 clamp(32px,4vw,48px) "Space Grotesk";
- letter-spacing:-1.8px;margin:13px 0;
+
+h2{
+ font:700 clamp(32px,4vw,47px) "Space Grotesk";
+ letter-spacing:-1.5px;
+ margin:13px 0;
 }
-.section-head p{color:var(--muted);line-height:1.7;font-size:14px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+
+.section-head p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+}
+
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+
 .feature{
- padding:27px;border:1px solid var(--line);
- background:linear-gradient(145deg,#151212,#0d0c0c);
- border-radius:16px;transition:.3s;position:relative;overflow:hidden;
+ padding:28px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:linear-gradient(145deg,#171313,#0d0c0c);
+ transition:.3s;
 }
-.feature:after{
- content:"";position:absolute;width:120px;height:120px;
- background:#ff303b15;filter:blur(35px);right:-50px;top:-55px;transition:.3s;
+
+.feature:hover{
+ transform:translateY(-7px);
+ border-color:#ff202b80;
+ box-shadow:0 10px 40px #ff202b12;
 }
-.feature:hover{transform:translateY(-7px);border-color:#ff303b66}
-.feature:hover:after{background:#ff303b35}
+
 .ico{
- width:43px;height:43px;border-radius:12px;display:grid;
- place-items:center;background:#ff303b18;color:#ff5962;
- font-size:20px;margin-bottom:22px;
+ width:45px;
+ height:45px;
+ display:grid;
+ place-items:center;
+ border-radius:12px;
+ background:#ff202b18;
+ color:#ff5962;
+ font-size:21px;
+ margin-bottom:20px;
 }
-.feature h3{font:600 18px "Space Grotesk";margin:0 0 10px}
-.feature p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+
+.feature h3{
+ font:600 18px "Space Grotesk";
+ margin:0 0 10px;
+}
+
+.feature p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
 .command-box{
- max-width:780px;margin:auto;border:1px solid var(--line);
- border-radius:17px;background:#100e0f;overflow:hidden;
- box-shadow:0 25px 70px #0008;
+ max-width:780px;
+ margin:auto;
+ border:1px solid var(--line);
+ border-radius:17px;
+ background:#100e0f;
+ overflow:hidden;
 }
+
 .terminal-head{
- padding:15px 19px;border-bottom:1px solid var(--line);
- display:flex;align-items:center;gap:7px;color:#aaa;font-size:11px;
+ padding:17px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ gap:8px;
+ color:#aaa;
+ font-size:11px;
 }
-.dot{width:8px;height:8px;border-radius:50%;background:#ff4d56}
+
+.dot{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#ff4d56;
+}
+
 .dot:nth-child(2){background:#e9b45c}
 .dot:nth-child(3){background:#56c98b}
+
 .terminal-head span{margin-left:auto}
+
 .cmd{
- display:flex;justify-content:space-between;gap:15px;
- padding:17px 21px;border-bottom:1px solid #ffffff09;font-size:13px;
+ display:flex;
+ justify-content:space-between;
+ padding:18px 22px;
+ border-bottom:1px solid #ffffff09;
+ font-size:13px;
+ gap:15px;
 }
+
 .cmd:last-child{border:0}
-.cmd code{color:#ff6871;font:600 13px monospace}
-.cmd span{color:#938b8d;text-align:right}
+.cmd code{color:#ff626c}
+.cmd span{color:#999;text-align:right}
+
 .banner{
- padding:48px;border:1px solid #ff303b44;border-radius:20px;
- background:radial-gradient(ellipse at 100% 0,#ff303b25,transparent 55%),linear-gradient(120deg,#1a1012,#100d0e);
- display:flex;align-items:center;justify-content:space-between;gap:30px;
+ padding:45px;
+ border:1px solid #ff202b55;
+ border-radius:20px;
+ background:radial-gradient(ellipse at 100% 0,#ff202b30,transparent 55%),#130d0e;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:25px;
 }
-.banner h2{font:700 34px "Space Grotesk";margin:0 0 9px;letter-spacing:-1px}
-.banner p{color:var(--muted);font-size:13px;margin:0}
-footer{border-top:1px solid var(--line);padding:28px 0;color:#777174;font-size:11px}
-.foot{display:flex;justify-content:space-between;gap:15px;align-items:center}
-.foot b{color:#ddd;font:700 16px "Space Grotesk"}
+
+.banner p{color:var(--muted);font-size:13px}
+
+.legal-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+
+.legal-card{
+ border:1px solid var(--line);
+ background:#111010;
+ border-radius:16px;
+ padding:28px;
+ transition:.3s;
+}
+
+.legal-card:hover{
+ border-color:#ff202b80;
+ transform:translateY(-4px);
+}
+
+.legal-card h3{
+ font:600 20px "Space Grotesk";
+}
+
+.legal-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+.legal-link{
+ color:#ff5962;
+ font-size:13px;
+ font-weight:700;
+}
+
+.legal-page{
+ display:none;
+ min-height:80vh;
+ padding:80px 0;
+}
+
+.legal-page:target{display:block}
+
+.legal-page:target ~ .normal-content{display:none}
+
+.legal-content{
+ max-width:850px;
+ margin:auto;
+ padding:35px;
+ border:1px solid var(--line);
+ border-radius:18px;
+ background:#111010;
+}
+
+.legal-content h1{
+ font-size:42px;
+ letter-spacing:-1px;
+}
+
+.legal-content h3{
+ color:#ff5962;
+ font:600 18px "Space Grotesk";
+ margin-top:30px;
+}
+
+.legal-content p,.legal-content li{
+ color:#aaa;
+ font-size:14px;
+ line-height:1.9;
+}
+
+.back{
+ display:inline-block;
+ color:#ff5962;
+ margin-bottom:25px;
+ font-size:13px;
+}
+
+footer{
+ border-top:1px solid var(--line);
+ padding:30px 0;
+ color:#888;
+ font-size:11px;
+}
+
+.foot{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+}
+
+.foot-brand{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font:700 17px "Space Grotesk";
+ color:white;
+}
+
+.foot-brand img{
+ width:30px;
+ height:30px;
+ border-radius:8px;
+}
+
+.foot-links{
+ display:flex;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
+.foot-links a:hover{color:var(--red)}
+
 .reveal{
- opacity:0;transform:translateY(25px);
- transition:opacity .7s ease,transform .7s ease;
+ opacity:0;
+ transform:translateY(25px);
+ transition:.7s;
 }
-.reveal.show{opacity:1;transform:translateY(0)}
-@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #ff4650}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
+
+.reveal.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+@keyframes pulse{
+ 50%{opacity:.3}
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-13px)}
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
 @media(max-width:800px){
  .links{display:none}
- .hero{grid-template-columns:1fr;text-align:center;padding:70px 0 45px;gap:10px}
- .hero p{margin-left:auto;margin-right:auto}
+ .hero{
+  grid-template-columns:1fr;
+  text-align:center;
+  padding:65px 0;
+ }
+ .hero p{margin:auto}
  .actions,.stats{justify-content:center}
- .visual{min-height:410px}
  .features{grid-template-columns:1fr 1fr}
- .banner{padding:32px;display:block;text-align:center}
- .banner .btn{margin-top:22px}
+ .banner{display:block;text-align:center}
+ .banner .btn{margin-top:20px}
+ .legal-grid{grid-template-columns:1fr}
 }
+
 @media(max-width:520px){
- .wrap{width:min(100% - 30px,1160px)}
- .nav{height:70px}
- .nav-cta{padding:10px 12px;font-size:11px}
- .hero{padding-top:58px}
+ .wrap{width:calc(100% - 30px)}
  h1{letter-spacing:-3px}
- .stats{gap:20px}
- .visual{min-height:350px}
- .orb{width:270px;height:270px}
+ .visual{min-height:360px}
+ .orb{width:260px;height:260px}
  .ring{width:310px;height:310px}
  .bot-card{padding:20px}
  .features{grid-template-columns:1fr}
- .section{padding:70px 0}
+ .stats{gap:18px}
+ .stat strong{font-size:19px}
  .cmd{display:block}
  .cmd span{display:block;text-align:left;margin-top:7px}
  .foot{flex-direction:column;text-align:center}
- .banner h2{font-size:28px}
+ .legal-content{padding:22px}
+ .legal-content h1{font-size:32px}
 }
+
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{
-  animation:none!important;scroll-behavior:auto!important;transition:none!important;
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
  }
  .reveal{opacity:1;transform:none}
 }
@@ -255,53 +626,87 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#777174;font-size:1
 </head>
 
 <body>
+
 <header class="wrap nav">
  <a class="brand" href="#">
-  <span class="brand-mark">M</span> MORPETH
+  <img src="morpeth-logo.webp" alt="Morpeth Logo">
+  MORPETH
  </a>
+
  <nav class="links">
   <a href="#ozellikler">Özellikler</a>
   <a href="#komutlar">Komutlar</a>
   <a href="#hakkinda">Hakkında</a>
  </nav>
- <a class="nav-cta" href="#" target="_blank" rel="noreferrer">
-  Discord'a Ekle ↗
+
+ <a class="btn primary" href="DISCORD_DAVET_LINKIN" target="_blank">
+  Botu Davet Et ↗
  </a>
 </header>
 
-<main>
+<!-- ANA SAYFA -->
+<div class="normal-content">
+
 <section class="wrap hero">
  <div>
-  <div class="eyebrow"><i class="pulse"></i> Discord deneyimini yükselt</div>
+  <div class="eyebrow">
+   <i class="pulse"></i>
+   NEXT GENERATION DISCORD BOT
+  </div>
+
   <h1>Sunucunun yeni<br><span>gücü.</span></h1>
+
   <p>
-   Morpeth; moderasyon, topluluk yönetimi ve kullanışlı araçları
-   tek bir yerde buluşturan modern Discord botu.
-   Sunucunu yönetmek artık çok daha kolay.
+   Morpeth, Discord sunucularını daha güvenli,
+   düzenli ve yönetilebilir hâle getirmek için
+   geliştirilen yeni nesil bir bot deneyimidir.
   </p>
+
   <div class="actions">
-   <a class="btn primary" href="#" target="_blank" rel="noreferrer">Morpeth'i davet et ↗</a>
+   <a class="btn primary" href="DISCORD_DAVET_LINKIN" target="_blank">
+    Morpeth'i Davet Et ↗
+   </a>
    <a class="btn secondary" href="#ozellikler">Keşfet ↓</a>
   </div>
+
   <div class="stats">
-   <div class="stat"><strong>7/24</strong><small>Kesintisiz deneyim</small></div>
-   <div class="stat"><strong>All-in-one</strong><small>Tek bot, çok özellik</small></div>
-   <div class="stat"><strong>∞</strong><small>Gelişmeye açık</small></div>
+   <div class="stat">
+    <strong>7/24</strong>
+    <small>Hizmet hedefi</small>
+   </div>
+   <div class="stat">
+    <strong>ALL-IN-ONE</strong>
+    <small>Tek bot, çok özellik</small>
+   </div>
+   <div class="stat">
+    <strong>∞</strong>
+    <small>Sürekli gelişim</small>
+   </div>
   </div>
  </div>
 
  <div class="visual">
   <div class="orb"></div>
   <div class="ring"></div>
+
   <div class="bot-card">
    <div class="card-top">
     <span>BOT PROFILE</span>
-    <span class="live">● SYSTEM ONLINE</span>
+    <span class="live">● MORPETH</span>
    </div>
-   <div class="bot-avatar">M</div>
+
+   <div class="bot-avatar">
+    <img src="morpeth-logo.webp" alt="Morpeth">
+   </div>
+
    <div class="bot-name">Morpeth</div>
    <div class="bot-sub">Your server. Your control.</div>
-   <div class="status"><i></i> Sistemler çalışıyor</div>
+
+   <div class="status">
+    <i></i>
+    Discord Bot
+   </div>
+
    <div class="mini-grid">
     <div class="mini"><b>MOD</b><span>Güvenlik</span></div>
     <div class="mini"><b>UTIL</b><span>Araçlar</span></div>
@@ -314,40 +719,50 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#777174;font-size:1
 <section class="section" id="ozellikler">
  <div class="wrap">
   <div class="section-head reveal">
-   <div class="kicker">Neler sunuyor?</div>
+   <div class="kicker">MORPETH FEATURES</div>
    <h2>İhtiyacın olan her şey.</h2>
-   <p>Sunucu yönetimini tek noktadan kontrol et. Morpeth'in modüler yapısı, topluluğunun ihtiyaçlarına göre şekillenir.</p>
+   <p>
+    Sunucu yönetimini kolaylaştıran, topluluk
+    deneyimini geliştiren ve işlerini tek noktada
+    birleştiren özellikler.
+   </p>
   </div>
+
   <div class="features">
    <article class="feature reveal">
     <div class="ico">◈</div>
-    <h3>Akıllı moderasyon</h3>
-    <p>Sunucundaki düzeni korumaya yardımcı yönetim araçları ve moderasyon komutları.</p>
+    <h3>Moderasyon</h3>
+    <p>Sunucunun düzenini korumak için moderasyon ve yönetim araçları.</p>
    </article>
+
    <article class="feature reveal">
     <div class="ico">⌘</div>
-    <h3>Kolay yönetim</h3>
-    <p>Anlaşılır komutlar ve pratik kontrollerle günlük sunucu işlerini hızlandır.</p>
+    <h3>Kolay Yönetim</h3>
+    <p>Pratik komutlar ve yönetim sistemleriyle kolay kontrol.</p>
    </article>
+
    <article class="feature reveal">
     <div class="ico">✧</div>
-    <h3>Topluluk araçları</h3>
-    <p>Üyelerinle etkileşimi artıran, topluluk deneyimini zenginleştiren özellikler.</p>
+    <h3>Topluluk</h3>
+    <p>Üyelerinle etkileşimi artırmaya yönelik topluluk özellikleri.</p>
    </article>
+
    <article class="feature reveal">
     <div class="ico">▣</div>
-    <h3>Destek sistemi</h3>
-    <p>Destek taleplerini düzenli biçimde takip etmeni sağlayan kullanışlı araçlar.</p>
+    <h3>Destek Sistemi</h3>
+    <p>Destek taleplerini düzenli biçimde yönetmeye yardımcı araçlar.</p>
    </article>
+
    <article class="feature reveal">
     <div class="ico">⌁</div>
-    <h3>Özelleştirilebilir</h3>
-    <p>Sunucunun tarzına ve ihtiyaçlarına uyum sağlayan esnek bir deneyim.</p>
+    <h3>Özelleştirme</h3>
+    <p>Sunucunun ihtiyaçlarına göre yapılandırılabilen sistemler.</p>
    </article>
+
    <article class="feature reveal">
     <div class="ico">↗</div>
-    <h3>Sürekli gelişim</h3>
-    <p>Yeni özelliklerle büyümek üzere tasarlanan modern bir bot altyapısı.</p>
+    <h3>Sürekli Gelişim</h3>
+    <p>Yeni özelliklerle gelişmeye devam eden bir bot deneyimi.</p>
    </article>
   </div>
  </div>
@@ -356,19 +771,23 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#777174;font-size:1
 <section class="section" id="komutlar">
  <div class="wrap">
   <div class="section-head reveal">
-   <div class="kicker">Hızlı başlangıç</div>
+   <div class="kicker">COMMAND CENTER</div>
    <h2>Komutlarını keşfet.</h2>
-   <p>Aşağıdaki komutlar örnek tanıtım alanıdır. Botundaki gerçek komutlarla değiştirebilirsin.</p>
+   <p>Buradaki komutları botunun gerçek komutlarına göre güncelleyebilirsin.</p>
   </div>
+
   <div class="command-box reveal">
    <div class="terminal-head">
-    <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+    <i class="dot"></i>
+    <i class="dot"></i>
+    <i class="dot"></i>
     <span>MORPETH / COMMANDS</span>
    </div>
+
    <div class="cmd"><code>/help</code><span>Komut listesini görüntüle</span></div>
-   <div class="cmd"><code>/moderation</code><span>Moderasyon araçlarına göz at</span></div>
+   <div class="cmd"><code>/moderation</code><span>Moderasyon araçları</span></div>
    <div class="cmd"><code>/ticket</code><span>Destek talebi oluştur</span></div>
-   <div class="cmd"><code>/serverinfo</code><span>Sunucu bilgilerini görüntüle</span></div>
+   <div class="cmd"><code>/serverinfo</code><span>Sunucu bilgileri</span></div>
   </div>
  </div>
 </section>
@@ -377,28 +796,254 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#777174;font-size:1
  <div class="wrap">
   <div class="banner reveal">
    <div>
-    <h2>Sunucunu bir üst seviyeye taşı.</h2>
-    <p>Morpeth'i sunucuna ekle ve kontrolü eline al.</p>
+    <h2>Kontrolü eline al.</h2>
+    <p>Morpeth ile Discord sunucunu bir üst seviyeye taşı.</p>
    </div>
-   <a class="btn primary" href="#" target="_blank" rel="noreferrer">Hemen davet et ↗</a>
+
+   <a class="btn primary" href="DISCORD_DAVET_LINKIN" target="_blank">
+    Hemen Davet Et ↗
+   </a>
   </div>
  </div>
 </section>
-</main>
+
+<section class="section">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div class="kicker">LEGAL INFORMATION</div>
+   <h2>Şeffaflık ve güven.</h2>
+   <p>Morpeth hizmetlerini kullanmadan önce politikalarımızı inceleyebilirsin.</p>
+  </div>
+
+  <div class="legal-grid">
+   <div class="legal-card reveal">
+    <div class="ico">◈</div>
+    <h3>Gizlilik Politikası</h3>
+    <p>
+     Verilerin nasıl işlendiğini, hangi bilgilerin
+     kullanıldığını ve kullanıcı haklarını öğren.
+    </p>
+    <a class="legal-link" href="#gizlilik">Politikayı Oku →</a>
+   </div>
+
+   <div class="legal-card reveal">
+    <div class="ico">▤</div>
+    <h3>Hizmet Koşulları</h3>
+    <p>
+     Morpeth kullanım kurallarını, hizmet şartlarını
+     ve kullanıcı sorumluluklarını incele.
+    </p>
+    <a class="legal-link" href="#kosullar">Koşulları Oku →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+</div>
+
+<!-- GIZLILIK SAYFASI -->
+<section class="legal-page" id="gizlilik">
+ <div class="wrap">
+  <div class="legal-content">
+   <a class="back" href="#">← Ana sayfaya dön</a>
+
+   <div class="kicker">MORPETH / LEGAL</div>
+   <h1>Gizlilik Politikası</h1>
+   <p>Son güncelleme: 26 Aralık 2026</p>
+
+   <p>
+    Morpeth, Discord sunucularına çeşitli yönetim,
+    moderasyon ve topluluk özellikleri sunan bağımsız
+    bir Discord botudur. Bu politika, hizmet sırasında
+    işlenebilecek bilgiler hakkında açıklama sağlar.
+   </p>
+
+   <h3>1. İşlenebilecek Bilgiler</h3>
+   <p>Botun kullanılan özelliklerine bağlı olarak aşağıdaki bilgiler işlenebilir:</p>
+   <ul>
+    <li>Discord kullanıcı kimlikleri (User ID).</li>
+    <li>Discord sunucu kimlikleri (Guild ID).</li>
+    <li>Bot komutlarıyla ilişkili işlem bilgileri.</li>
+    <li>Ses kanalı süre takibi için gerekli zaman ve kullanıcı bilgileri.</li>
+    <li>Destek sistemi kullanılıyorsa talep ve ilgili mesaj bilgileri.</li>
+    <li>Botun ayarları ve yapılandırma bilgileri.</li>
+   </ul>
+
+   <h3>2. Bilgilerin Kullanım Amaçları</h3>
+   <p>
+    Bilgiler; bot özelliklerini çalıştırmak, sunucu
+    yönetimini sağlamak, ses sürelerini hesaplamak,
+    destek taleplerini yönetmek ve teknik sorunları
+    tespit etmek amacıyla kullanılabilir.
+   </p>
+
+   <h3>3. Mesaj İçerikleri</h3>
+   <p>
+    Botun bir özelliğinin çalışması için gerekli olmadıkça
+    özel mesajların veya kanal konuşmalarının sürekli
+    olarak kaydedildiği varsayılmamalıdır. Destek ve
+    moderasyon özelliklerinde ilgili içerikler işlenebilir.
+   </p>
+
+   <h3>4. Verilerin Saklanması</h3>
+   <p>
+    Veriler, ilgili özelliklerin çalışması için gerekli
+    olduğu süre boyunca saklanabilir. Saklama ve silme
+    süreleri veri türüne ve kullanılan sisteme göre değişir.
+   </p>
+
+   <h3>5. Verilerin Paylaşılması</h3>
+   <p>
+    Kullanıcı verileri satılmaz. Barındırma ve teknik
+    altyapı hizmetleri gibi gerekli durumlarda hizmet
+    sağlayıcılar tarafından işlenebilir.
+   </p>
+
+   <h3>6. Veri Güvenliği</h3>
+   <p>
+    Verilerin yetkisiz erişime ve kötüye kullanıma
+    karşı korunması için uygun teknik ve idari
+    önlemler uygulanmaya çalışılır.
+   </p>
+
+   <h3>7. Kullanıcı Talepleri</h3>
+   <p>
+    Kullanıcılar kendileriyle ilişkili veriler hakkında
+    bilgi veya uygun durumlarda silme talebinde bulunabilir.
+    Bunun için Morpeth'in resmi destek sunucusuna
+    başvurabilirler.
+   </p>
+
+   <h3>8. Üçüncü Taraf Hizmetler</h3>
+   <p>
+    Morpeth, Discord platformunu ve botun çalışması
+    için kullanılan teknik hizmetleri kullanır.
+    Bu hizmetlerin kendi gizlilik politikaları geçerlidir.
+   </p>
+
+   <h3>9. Politika Değişiklikleri</h3>
+   <p>
+    Bu politika gerektiğinde güncellenebilir.
+    Güncel sürüm bu sayfada yayımlanır.
+   </p>
+
+   <h3>10. İletişim</h3>
+   <p>
+    Gizlilik ve veri talepleri için resmi Morpeth
+    destek sunucusundan iletişime geçebilirsiniz.
+   </p>
+
+   <a class="btn primary" href="#">Ana Sayfaya Dön</a>
+  </div>
+ </div>
+</section>
+
+<!-- HIZMET KOSULLARI SAYFASI -->
+<section class="legal-page" id="kosullar">
+ <div class="wrap">
+  <div class="legal-content">
+   <a class="back" href="#">← Ana sayfaya dön</a>
+
+   <div class="kicker">MORPETH / LEGAL</div>
+   <h1>Hizmet Koşulları</h1>
+   <p>Son güncelleme: 26 Aralık 2026</p>
+
+   <p>
+    Morpeth hizmetlerini kullanarak aşağıdaki
+    koşulları kabul etmiş olursunuz.
+   </p>
+
+   <h3>1. Hizmetin Tanımı</h3>
+   <p>
+    Morpeth, Discord sunucularında moderasyon,
+    yönetim, topluluk ve yardımcı araçlar sunan
+    bağımsız bir Discord botudur.
+   </p>
+
+   <h3>2. Kullanım Kuralları</h3>
+   <p>Kullanıcılar:</p>
+   <ul>
+    <li>Botu spam amacıyla kullanamaz.</li>
+    <li>Botun çalışma sistemine zarar vermeye çalışamaz.</li>
+    <li>Bot özelliklerini taciz veya kötüye kullanım amacıyla kullanamaz.</li>
+    <li>Discord Kullanım Şartları ve Topluluk Kurallarına uymalıdır.</li>
+   </ul>
+
+   <h3>3. Kötüye Kullanım</h3>
+   <p>
+    Botun kötüye kullanılması, hizmetin işleyişine
+    zarar verilmesi veya spam faaliyetleri
+    sonucunda erişim sınırlandırılabilir.
+   </p>
+
+   <h3>4. Hizmetin Kullanılabilirliği</h3>
+   <p>
+    Morpeth kesintisiz hizmet garantisi vermez.
+    Bakım, güncelleme veya teknik sorunlar
+    nedeniyle hizmet geçici olarak durabilir.
+   </p>
+
+   <h3>5. Değişiklikler</h3>
+   <p>
+    Morpeth yönetimi, özellikleri değiştirme,
+    güncelleme, kaldırma veya yeni özellikler
+    ekleme hakkını saklı tutar.
+   </p>
+
+   <h3>6. Kullanıcı Sorumluluğu</h3>
+   <p>
+    Kullanıcılar botu kullanırken yürürlükteki
+    kurallara ve Discord politikalarına uymaktan
+    sorumludur.
+   </p>
+
+   <h3>7. Üçüncü Taraf Platformlar</h3>
+   <p>
+    Morpeth, Discord tarafından geliştirilmiş
+    veya resmi olarak desteklenen bir ürün değildir.
+    Discord ile resmi ortaklık iddiasında bulunmaz.
+   </p>
+
+   <h3>8. Koşulların Güncellenmesi</h3>
+   <p>
+    Hizmet koşulları gerektiğinde güncellenebilir.
+    Güncel metin bu sayfada yayımlanır.
+   </p>
+
+   <h3>9. İletişim</h3>
+   <p>
+    Hizmetle ilgili sorular ve destek talepleri
+    için resmi Morpeth destek sunucusunu kullanabilirsiniz.
+   </p>
+
+   <a class="btn primary" href="#">Ana Sayfaya Dön</a>
+  </div>
+ </div>
+</section>
 
 <footer>
  <div class="wrap foot">
-  <b>MORPETH<span style="color:#ff303b">.</span></b>
-  <span>© <span id="year"></span> Morpeth. Tüm hakları saklıdır.</span>
-  <span>Discord topluluğu için tasarlandı.</span>
+  <div class="foot-brand">
+   <img src="morpeth-logo.webp" alt="Morpeth">
+   MORPETH
+  </div>
+
+  <div class="foot-links">
+   <a href="#gizlilik">Gizlilik Politikası</a>
+   <a href="#kosullar">Hizmet Koşulları</a>
+   <a href="DISCORD_DESTEK_LINKIN" target="_blank">Destek</a>
+  </div>
+
+  <span>© <span id="year"></span> Morpeth.</span>
  </div>
 </footer>
 
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+ new Date().getFullYear();
 
-const observer = new IntersectionObserver(entries => {
- entries.forEach(entry => {
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
   if(entry.isIntersecting){
    entry.target.classList.add("show");
    observer.unobserve(entry.target);
@@ -406,7 +1051,10 @@ const observer = new IntersectionObserver(entries => {
  });
 },{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+document.querySelectorAll(".reveal").forEach(el=>{
+ observer.observe(el);
+});
 </script>
+
 </body>
 </html>
