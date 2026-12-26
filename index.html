@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -21,6 +20,7 @@
   --muted: #929292;
   --white: #f5f5f5;
   --border: rgba(255,255,255,.09);
+  --snow: #fff;
 }
 
 * {
@@ -47,23 +47,17 @@ a {
   color: inherit;
 }
 
-button {
+button, input {
   font: inherit;
 }
 
-/* =================================
-   ANIMATED BACKGROUND
-================================= */
-
-#rain {
+#snow {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
-  opacity: .75;
-  will-change: transform;
+  z-index: 4;
 }
 
 .background-glow {
@@ -72,8 +66,8 @@ button {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 5%, rgba(150,0,15,.20), transparent 55%),
-    radial-gradient(ellipse at 10% 80%, rgba(100,0,10,.09), transparent 50%),
+    radial-gradient(ellipse at 50% 5%, rgba(150,0,15,.18), transparent 55%),
+    radial-gradient(ellipse at 10% 80%, rgba(100,0,10,.08), transparent 50%),
     linear-gradient(180deg, #080808, #0b0809 55%, #080808);
   will-change: transform;
 }
@@ -94,7 +88,6 @@ button {
   );
   transform: translate(-50%, -50%);
   transition: left .10s ease-out, top .10s ease-out;
-  will-change: left, top;
 }
 
 .noise {
@@ -106,16 +99,12 @@ button {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
 }
 
-.navbar,
-section,
-footer {
+.navbar, section, footer {
   position: relative;
   z-index: 3;
 }
 
-/* =================================
-   NAVBAR
-================================= */
+/* NAVBAR */
 
 .navbar {
   width: min(1160px, calc(100% - 40px));
@@ -129,7 +118,7 @@ footer {
   align-items: center;
   justify-content: space-between;
   padding: 0 22px;
-  background: rgba(12,12,12,.78);
+  background: rgba(12,12,12,.82);
   backdrop-filter: blur(22px);
   border: 1px solid var(--border);
   border-radius: 17px;
@@ -155,7 +144,7 @@ footer {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 25px;
 }
 
 .nav-links a {
@@ -185,9 +174,7 @@ footer {
   transform: translateY(-2px);
 }
 
-/* =================================
-   GENERAL
-================================= */
+/* GENERAL */
 
 .container {
   width: min(1100px, calc(100% - 40px));
@@ -229,9 +216,7 @@ section {
   margin: auto;
 }
 
-/* =================================
-   HERO
-================================= */
+/* HERO */
 
 .hero {
   min-height: 900px;
@@ -256,7 +241,7 @@ section {
 
 .hero-content {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   width: 100%;
 }
 
@@ -371,15 +356,16 @@ section {
   margin-top: 75px;
   display: flex;
   justify-content: center;
-  gap: 40px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .hero-stat {
-  min-width: 130px;
+  min-width: 145px;
+  max-width: 270px;
   padding: 16px 20px;
   border: 1px solid rgba(255,255,255,.055);
-  background: rgba(12,12,12,.45);
+  background: rgba(12,12,12,.65);
   border-radius: 12px;
   backdrop-filter: blur(8px);
   transition: .3s;
@@ -392,7 +378,7 @@ section {
 
 .hero-stat strong {
   display: block;
-  font-size: 18px;
+  font-size: 16px;
   margin-bottom: 8px;
   color: #f5f5f5;
 }
@@ -408,9 +394,7 @@ section {
   color: #ff6570 !important;
 }
 
-/* =================================
-   CARDS
-================================= */
+/* CARDS */
 
 .grid {
   display: grid;
@@ -427,21 +411,6 @@ section {
   border-radius: 17px;
   transition: .3s;
   overflow: hidden;
-}
-
-.card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--red), transparent);
-  transition: .6s;
-}
-
-.card:hover::after {
-  left: 100%;
 }
 
 .card:hover {
@@ -473,9 +442,7 @@ section {
   line-height: 1.8;
 }
 
-/* =================================
-   MODEL
-================================= */
+/* MODEL */
 
 .model-box {
   margin-top: 45px;
@@ -533,9 +500,85 @@ section {
   font-weight: 900;
 }
 
-/* =================================
-   CHANGELOG
-================================= */
+/* MORVETH PLUS */
+
+.plus-box {
+  position: relative;
+  margin-top: 45px;
+  padding: 42px;
+  border: 1px solid rgba(227,38,54,.35);
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(227,38,54,.17), transparent 50%),
+    linear-gradient(135deg, #171012, #0d0d0d 65%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  transition: .3s;
+}
+
+.plus-box:hover {
+  border-color: rgba(255,55,70,.65);
+  box-shadow: 0 15px 55px rgba(227,38,54,.12);
+  transform: translateY(-4px);
+}
+
+.plus-box::after {
+  content: "✦";
+  position: absolute;
+  right: 28%;
+  top: -50px;
+  font-size: 190px;
+  color: rgba(227,38,54,.035);
+  pointer-events: none;
+}
+
+.plus-label {
+  color: #ff6470;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 13px;
+}
+
+.plus-title {
+  font-size: clamp(35px, 6vw, 58px);
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+
+.plus-title span {
+  color: var(--red2);
+}
+
+.plus-description {
+  margin-top: 13px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+.coming-soon {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  color: #ff263b;
+  font-size: clamp(17px, 2.5vw, 25px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(255,30,50,.5), 0 0 30px rgba(255,30,50,.2);
+  animation: comingPulse 2s ease-in-out infinite;
+}
+
+@keyframes comingPulse {
+  0%,100% { opacity: 1; text-shadow: 0 0 12px rgba(255,30,50,.5); }
+  50% { opacity: .72; text-shadow: 0 0 25px rgba(255,30,50,.85); }
+}
+
+/* CHANGELOG */
 
 .timeline {
   margin: 50px auto 0;
@@ -636,13 +679,41 @@ section {
   letter-spacing: 1px;
 }
 
-/* =================================
-   COMMANDS
-================================= */
+/* COMMANDS */
+
+.command-search {
+  display: block;
+  width: min(600px, 100%);
+  margin: 35px auto 0;
+  padding: 16px 19px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  background: rgba(17,17,17,.9);
+  color: white;
+  outline: none;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.command-search:focus {
+  border-color: rgba(227,38,54,.6);
+  box-shadow: 0 0 20px rgba(227,38,54,.08);
+}
+
+.command-search::placeholder {
+  color: #666;
+}
+
+.command-count {
+  color: #777;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 15px;
+}
 
 .command-list {
   max-width: 850px;
-  margin: 43px auto 0;
+  margin: 25px auto 0;
   display: grid;
   gap: 11px;
 }
@@ -668,17 +739,25 @@ section {
   color: #ff6370;
   font-size: 13px;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .command p {
   color: #888;
   font-size: 11px;
   text-align: right;
+  line-height: 1.6;
 }
 
-/* =================================
-   SUPPORT
-================================= */
+.no-results {
+  display: none;
+  text-align: center;
+  color: #888;
+  padding: 25px;
+  font-size: 13px;
+}
+
+/* SUPPORT */
 
 .support-grid {
   display: grid;
@@ -760,14 +839,91 @@ details p {
   padding-top: 15px;
 }
 
-/* =================================
-   FOOTER
-================================= */
+/* CHRISTMAS DECORATIONS */
+
+.christmas-decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: .8;
+  color: rgba(255,255,255,.55);
+  font-size: 25px;
+  animation: decorationFloat 5s ease-in-out infinite;
+}
+
+.decoration-one {
+  top: 22%;
+  left: 8%;
+}
+
+.decoration-two {
+  top: 42%;
+  right: 8%;
+  animation-delay: 1.5s;
+}
+
+.decoration-three {
+  bottom: 12%;
+  left: 15%;
+  animation-delay: 2s;
+}
+
+@keyframes decorationFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* SNOW ACCUMULATION ON CARDS */
+
+.snowy {
+  position: relative;
+}
+
+.snow-cap {
+  position: absolute;
+  top: -1px;
+  left: 8px;
+  right: 8px;
+  height: 10px;
+  z-index: 6;
+  pointer-events: none;
+  opacity: .88;
+  transform-origin: top center;
+  transition: opacity .35s ease, transform .4s ease, filter .3s ease;
+  background:
+    radial-gradient(ellipse at 8% 0%, #fff 0 35%, transparent 38%),
+    radial-gradient(ellipse at 23% 0%, #e9f5ff 0 43%, transparent 46%),
+    radial-gradient(ellipse at 44% 0%, #fff 0 38%, transparent 41%),
+    radial-gradient(ellipse at 68% 0%, #eaf5ff 0 42%, transparent 45%),
+    radial-gradient(ellipse at 89% 0%, #fff 0 40%, transparent 43%);
+  filter: drop-shadow(0 2px 3px rgba(210,235,255,.22));
+}
+
+.snowy.snow-cleared .snow-cap {
+  opacity: .08;
+  transform: translateY(-8px) scaleX(.75);
+  filter: blur(2px);
+}
+
+.snowy::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 13px;
+  right: 13px;
+  height: 2px;
+  background: rgba(255,255,255,.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* FOOTER */
 
 footer {
   padding: 45px 20px;
   border-top: 1px solid var(--border);
-  background: rgba(0,0,0,.55);
+  background: rgba(0,0,0,.65);
 }
 
 .footer-inner {
@@ -813,9 +969,7 @@ footer {
   margin-top: 25px;
 }
 
-/* =================================
-   SCROLL ANIMATIONS
-================================= */
+/* SCROLL ANIMATIONS */
 
 .reveal {
   opacity: 0;
@@ -828,9 +982,7 @@ footer {
   transform: translateY(0);
 }
 
-/* =================================
-   MOBILE
-================================= */
+/* MOBILE */
 
 @media(max-width: 760px) {
   .navbar {
@@ -877,14 +1029,15 @@ footer {
   }
 
   .hero-stat strong {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .grid {
     grid-template-columns: 1fr;
   }
 
-  .model-box {
+  .model-box,
+  .plus-box {
     padding: 25px;
     flex-direction: column;
     align-items: flex-start;
@@ -923,6 +1076,14 @@ footer {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .coming-soon {
+    white-space: normal;
+  }
+
+  .christmas-decoration {
+    font-size: 19px;
+  }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -937,13 +1098,14 @@ footer {
 
 <body>
 
-<canvas id="rain"></canvas>
+<canvas id="snow"></canvas>
 <div class="background-glow" id="backgroundGlow"></div>
 <div class="cursor-shadow" id="cursorShadow"></div>
 <div class="noise"></div>
 
 <!-- NAVIGATION -->
-<nav class="navbar">
+<nav class="navbar snowy">
+  <span class="snow-cap"></span>
   <a href="#home" class="brand">
     <img src="morpeth-logo.webp" alt="Morveth Logo">
     MORVETH
@@ -952,6 +1114,7 @@ footer {
   <div class="nav-links">
     <a href="#ozellikler">Özellikler</a>
     <a href="#model">Model</a>
+    <a href="#plus">Plus</a>
     <a href="#surumler">Güncellemeler</a>
     <a href="#komutlar">Komutlar</a>
     <a href="#destek">Destek</a>
@@ -962,6 +1125,10 @@ footer {
 
 <!-- HERO -->
 <section class="hero" id="home">
+  <span class="christmas-decoration decoration-one">❄</span>
+  <span class="christmas-decoration decoration-two">✦</span>
+  <span class="christmas-decoration decoration-three">❄</span>
+
   <div class="container hero-content">
 
     <img class="hero-logo" src="morpeth-logo.webp" alt="Morveth">
@@ -991,31 +1158,33 @@ footer {
       </a>
     </div>
 
-    <!-- LIVE STATUS -->
     <div class="hero-bottom">
 
-      <div class="hero-stat">
+      <div class="hero-stat snowy">
+        <span class="snow-cap"></span>
         <strong>9.3</strong>
         <span>Güncel sürüm</span>
       </div>
 
-      <div class="hero-stat">
+      <div class="hero-stat snowy">
+        <span class="snow-cap"></span>
         <strong>Mark 4</strong>
         <span>Aktif model</span>
       </div>
 
-      <div class="hero-stat">
+      <div class="hero-stat snowy">
+        <span class="snow-cap"></span>
         <strong id="uptime" class="status-online">15 saat 27 dakika 14 saniye</strong>
         <span>Çalışma süresi</span>
       </div>
 
-      <div class="hero-stat">
+      <div class="hero-stat snowy">
+        <span class="snow-cap"></span>
         <strong>25.12.2026</strong>
         <span>Son güncelleme · 17:08:15</span>
       </div>
 
     </div>
-
   </div>
 </section>
 
@@ -1030,41 +1199,49 @@ footer {
     </p>
 
     <div class="grid">
-      <div class="card">
+
+      <div class="card snowy">
+        <span class="snow-cap"></span>
         <div class="card-icon">⌘</div>
         <h3>Gelişmiş Komutlar</h3>
         <p>Prefix ve slash komutlarıyla hızlı, pratik ve kolay kullanım.</p>
       </div>
 
-      <div class="card">
+      <div class="card snowy">
+        <span class="snow-cap"></span>
         <div class="card-icon">♫</div>
         <h3>Ses Kontrolü</h3>
         <p>Ses kanallarına katılma ve ses bağlantısını kontrol etme araçları.</p>
       </div>
 
-      <div class="card">
+      <div class="card snowy">
+        <span class="snow-cap"></span>
         <div class="card-icon">◈</div>
         <h3>Menü Sistemi</h3>
         <p>Morveth menüsünden desteklenen özelliklere kolayca ulaş.</p>
       </div>
 
-      <div class="card">
+      <div class="card snowy">
+        <span class="snow-cap"></span>
         <div class="card-icon">⚙</div>
         <h3>Kolay Yönetim</h3>
         <p>Komutları ve araçları anlaşılır bir yapı üzerinden kullan.</p>
       </div>
 
-      <div class="card">
+      <div class="card snowy">
+        <span class="snow-cap"></span>
         <div class="card-icon">✦</div>
         <h3>Gelişen Sistem</h3>
         <p>Yeni sürümlerle geliştirilen ve yenilenen bir bot deneyimi.</p>
       </div>
 
-      <div class="card">
+      <div class="card snowy">
+        <span class="snow-cap"></span>
         <div class="card-icon">◉</div>
         <h3>Çift Komut Desteği</h3>
         <p>Hem mp! prefix sistemi hem de Discord slash komutları.</p>
       </div>
+
     </div>
   </div>
 </section>
@@ -1078,7 +1255,8 @@ footer {
       Morveth'in güncel ürün modeli ve geliştirme kimliği.
     </p>
 
-    <div class="model-box">
+    <div class="model-box snowy">
+      <span class="snow-cap"></span>
       <div>
         <div class="model-small">CURRENT GENERATION / MODEL</div>
         <div class="model-name">Morveth <span>Mark 4</span></div>
@@ -1089,6 +1267,31 @@ footer {
       </div>
 
       <div class="model-badge">LATEST MODEL</div>
+    </div>
+  </div>
+</section>
+
+<!-- MORVETH PLUS -->
+<section id="plus">
+  <div class="container reveal">
+    <div class="section-label">UPCOMING EXPERIENCE</div>
+    <h2 class="section-title">Daha fazlası yolda.</h2>
+    <p class="section-desc">
+      Morveth deneyiminin yeni aşaması üzerinde çalışılıyor.
+    </p>
+
+    <div class="plus-box snowy">
+      <span class="snow-cap"></span>
+      <div>
+        <div class="plus-label">EXCLUSIVE EXPERIENCE</div>
+        <h2 class="plus-title">Morveth <span>Plus.</span></h2>
+        <p class="plus-description">
+          Morveth için geliştirilen yeni Plus deneyimi.
+          Ayrıcalıklar, yeni özellikler ve daha fazlası yakında.
+        </p>
+      </div>
+
+      <div class="coming-soon">COMING SOON</div>
     </div>
   </div>
 </section>
@@ -1108,7 +1311,8 @@ footer {
 
       <div class="release">
         <div class="release-dot"></div>
-        <div class="release-card">
+        <div class="release-card snowy">
+          <span class="snow-cap"></span>
           <div class="release-top">
             <div class="release-version">
               Morveth 9.3 <span class="latest">LATEST</span>
@@ -1126,7 +1330,8 @@ footer {
 
       <div class="release">
         <div class="release-dot"></div>
-        <div class="release-card">
+        <div class="release-card snowy">
+          <span class="snow-cap"></span>
           <div class="release-top">
             <div class="release-version">Morveth 9.2</div>
             <div class="release-date">24 Aralık 2026</div>
@@ -1141,7 +1346,8 @@ footer {
 
       <div class="release">
         <div class="release-dot"></div>
-        <div class="release-card">
+        <div class="release-card snowy">
+          <span class="snow-cap"></span>
           <div class="release-top">
             <div class="release-version">Morveth 9.1</div>
             <div class="release-date">22 Aralık 2026</div>
@@ -1165,36 +1371,290 @@ footer {
       <div class="section-label">COMMAND CENTER</div>
       <h2 class="section-title">Komutlarını keşfet.</h2>
       <p class="section-desc">
-        Morveth'i prefix veya slash komutlarıyla kullan.
+        Morveth'in komutlarını ara ve kullanım açıklamalarını incele.
       </p>
     </div>
 
-    <div class="command-list">
+    <input
+      type="text"
+      class="command-search"
+      id="commandSearch"
+      placeholder="Komut ara... Örn: mp!ban, mp!ayarlar, mp!logkur"
+      autocomplete="off"
+    >
+
+    <div class="command-count" id="commandCount">52 komut listeleniyor.</div>
+
+    <div class="command-list" id="commandList">
 
       <div class="command">
-        <code>mp!morveth</code>
-        <p>Morveth ana menüsünü açar.</p>
+        <code>mp!afk</code>
+        <p>AFK olursun.</p>
       </div>
 
       <div class="command">
-        <code>/morveth</code>
-        <p>Ana menüyü slash komutuyla açar.</p>
+        <code>mp!ai</code>
+        <p>Vestoria AI'a sor kanalını ve gizli log kanalını kurar.</p>
       </div>
 
       <div class="command">
-        <code>mp!katıl</code>
-        <p>Botu bulunduğun ses kanalına çağırır.</p>
+        <code>mp!aikanal</code>
+        <p>Her mesaja cevap verilecek kanalı seçer; kanalsız yazınca kapanır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!anket</code>
+        <p>Evet/hayır oylaması açar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!asistan</code>
+        <p>Yapay zeka asistanını açar/kapatır. Örn: mp!asistan aç | kapat</p>
+      </div>
+
+      <div class="command">
+        <code>mp!ayarlar</code>
+        <p>Korumaları aç/kapat. Örn: mp!ayarlar link kapat | mp!ayarlar kufurekle kelime</p>
+      </div>
+
+      <div class="command">
+        <code>mp!ayril</code>
+        <p>Botu bulunduğu ses kanalından çıkarır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!ban</code>
+        <p>Üyeyi yasaklar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!destekpanel</code>
+        <p>Destek talebi menüsünü destek kanalına gönderir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!dokum</code>
+        <p>Ticket kanalının dökümünü loga atar (kapatmadan önce).</p>
+      </div>
+
+      <div class="command">
+        <code>mp!duyuru</code>
+        <p>Embed duyuru. Örn: mp!duyuru #kanal metin</p>
+      </div>
+
+      <div class="command">
+        <code>mp!görev</code>
+        <p>Görevleri listeler. Örn: mp!görev ver @üye iş | mp!görev bitir no</p>
+      </div>
+
+      <div class="command">
+        <code>mp!hatırlat</code>
+        <p>Hatırlatma oluşturur. Örn: mp!hatırlat 2h toplantı</p>
+      </div>
+
+      <div class="command">
+        <code>mp!help</code>
+        <p>Komut yardım mesajını gösterir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!hosgeldin</code>
+        <p>Hoş geldin kanalını seçer; kanalsız yazınca #gelenler'e döner.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!kapat</code>
+        <p>Destek kanalını kapatır. Örn: mp!kapat sebep</p>
+      </div>
+
+      <div class="command">
+        <code>mp!karantina</code>
+        <p>Şüpheliyi izole eder; tekrar yazınca çıkarır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!katil</code>
+        <p>Menüden seçtiğin ses kanalına botu bağlar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!kick</code>
+        <p>Üyeyi sunucudan atar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!kilitaç</code>
+        <p>Kanal kilidini açar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!kilitle</code>
+        <p>Kanalı kilitler. Örn: mp!kilitle #kanal1 #kanal2</p>
+      </div>
+
+      <div class="command">
+        <code>mp!kullanıcı</code>
+        <p>Üye bilgilerini gösterir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!kurallar</code>
+        <p>Kurallar mesajını kurallar kanalına gönderir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!linkaffet</code>
+        <p>Üyenin davet linki uyarılarını sıfırlar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!lockdown</code>
+        <p>Tüm yazı kanallarını kilitler.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!logkanal</code>
+        <p>Log kanalı seçer. Örn: mp!logkanal #kanal [tür]</p>
+      </div>
+
+      <div class="command">
+        <code>mp!logkur</code>
+        <p>Sadece sana ve bota açık log kanalı kurar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!memberver</code>
+        <p>Hiç rolü olmayan herkese Member rolü verir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!mute</code>
+        <p>Üyeyi susturur. Örn: mp!mute @üye 10m sebep</p>
+      </div>
+
+      <div class="command">
+        <code>mp!nick</code>
+        <p>Takma ad değiştirir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!otorol</code>
+        <p>Girene verilecek rolü ayarlar. Boş yazınca kapanır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!owner</code>
+        <p>Sunucunun kurucusunu gösterir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!rolal</code>
+        <p>Üyeden rol alır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!rolver</code>
+        <p>Üyeye rol verir.</p>
       </div>
 
       <div class="command">
         <code>mp!sestop</code>
-        <p>Botun ses bağlantısını durdurur.</p>
+        <p>Toplam ses süresi sıralamasını gösterir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!seviye</code>
+        <p>Aktiflik seviyeni gösterir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!sicil</code>
+        <p>Üyenin ceza geçmişini gösterir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!softban</code>
+        <p>Üyeyi atar ve son 1 günlük mesajlarını siler.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!sunucu</code>
+        <p>Sunucu bilgilerini gösterir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!tempban</code>
+        <p>Süreli yasak uygular. Örn: mp!tempban @üye 7d sebep</p>
+      </div>
+
+      <div class="command">
+        <code>mp!unban</code>
+        <p>Yasağı kaldırır. Örn: mp!unban üye_id</p>
+      </div>
+
+      <div class="command">
+        <code>mp!unlockdown</code>
+        <p>Lockdown kilidini kaldırır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!unmute</code>
+        <p>Üyenin susturmasını kaldırır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!unwarn</code>
+        <p>Uyarı siler. Örn: mp!unwarn @üye [sıra]</p>
+      </div>
+
+      <div class="command">
+        <code>mp!vestoria</code>
+        <p>Tıklamalı kontrol panelini açar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!vkick</code>
+        <p>Üyeyi ses kanalından atar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!vmute</code>
+        <p>Seste susturur veya susturmayı kaldırır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!warn</code>
+        <p>Üyeye uyarı verir.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!warnings</code>
+        <p>Üyenin uyarılarını listeler.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!whitelist</code>
+        <p>Korumalardan muaf kişi veya rol ekler ya da çıkarır.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!yedek</code>
+        <p>Rol ve kanal yedeğini DM'den yollar.</p>
+      </div>
+
+      <div class="command">
+        <code>mp!öğret</code>
+        <p>Bota öğretme. Örn: mp!öğret aç | kapa | liste | sil no</p>
       </div>
 
     </div>
 
+    <div class="no-results" id="noResults">
+      Aradığın komut bulunamadı.
+    </div>
+
     <p style="text-align:center;color:#666;font-size:11px;margin-top:22px;">
-      Komut listesi botun güncel komutlarına göre genişletilecektir.
+      Komutların kullanılabilirliği botun güncel yapılandırmasına bağlıdır.
     </p>
   </div>
 </section>
@@ -1211,51 +1671,73 @@ footer {
     </div>
 
     <div class="support-grid">
-      <div class="support-card">
+
+      <div class="support-card snowy">
+        <span class="snow-cap"></span>
         <div class="card-icon">?</div>
         <h3>Sık Sorulan Sorular</h3>
         <p>Botun kullanımı ve komutları hakkında hızlı cevaplar bul.</p>
         <a href="#sss" class="button button-secondary">Soruları görüntüle →</a>
       </div>
 
-      <div class="support-card">
+      <div class="support-card snowy">
+        <span class="snow-cap"></span>
         <div class="card-icon">◈</div>
         <h3>Discord Destek</h3>
         <p>Bir sorun mu yaşıyorsun? Destek topluluğuna katıl.</p>
         <a href="discord.gg/UtMTwwHa5g" target="_blank" class="button button-primary">Destek sunucusu ↗</a>
       </div>
+
     </div>
 
     <div class="faq" id="sss">
 
-      <details>
+      <details class="snowy">
+        <span class="snow-cap"></span>
         <summary>Morveth'i sunucuma nasıl eklerim?</summary>
         <p>Sayfanın üst kısmındaki Discord'a Ekle butonuna tıkla. Discord üzerinden sunucunu seçip gerekli izinleri onayla.</p>
       </details>
 
-      <details>
+      <details class="snowy">
+        <span class="snow-cap"></span>
         <summary>Morveth hangi komut sistemini destekliyor?</summary>
         <p>Morveth hem mp! prefix komutlarını hem de Discord slash komutlarını destekler.</p>
       </details>
 
-      <details>
+      <details class="snowy">
+        <span class="snow-cap"></span>
         <summary>Morveth'in menüsünü nasıl açarım?</summary>
         <p>Sunucunda mp!morveth komutunu kullanabilir veya destekleniyorsa /morveth slash komutunu çalıştırabilirsin.</p>
       </details>
 
-      <details>
+      <details class="snowy">
+        <span class="snow-cap"></span>
         <summary>Botu ses kanalına nasıl çağırırım?</summary>
-        <p>Bir ses kanalına girdikten sonra mp!katıl komutunu kullanabilirsin.</p>
+        <p>Bir ses kanalına girdikten sonra mp!katil komutunu kullanabilirsin.</p>
       </details>
 
-      <details>
+      <details class="snowy">
+        <span class="snow-cap"></span>
         <summary>Botun ses bağlantısını nasıl durdururum?</summary>
-        <p>mp!sestop komutunu kullanabilirsin.</p>
+        <p>mp!ayril komutunu kullanarak botu ses kanalından çıkarabilirsin.</p>
       </details>
 
-      <details>
+      <details class="snowy">
+        <span class="snow-cap"></span>
         <summary>Bot çevrimdışıysa ne yapmalıyım?</summary>
         <p>Bir süre bekleyip tekrar deneyebilirsin. Sorun devam ederse destek sunucusuna ulaş.</p>
+      </details>
+
+      <details class="snowy">
+        <span class="snow-cap"></span>
+        <summary>Komutları nasıl bulabilirim?</summary>
+        <p>Komutlar bölümündeki arama alanına komutun adını yazarak ilgili komutu bulabilirsin.</p>
+      </details>
+
+      <details class="snowy">
+        <span class="snow-cap"></span>
+        <summary>Morveth Plus nedir?</summary>
+        <p>Morveth Plus, geliştirilmesi planlanan yeni bir deneyimdir. Ayrıntılar daha sonra açıklanacaktır.</p>
       </details>
 
     </div>
@@ -1271,6 +1753,7 @@ footer {
       <a href="#home">Ana Sayfa</a>
       <a href="#surumler">Güncellemeler</a>
       <a href="#komutlar">Komutlar</a>
+      <a href="#plus">Morveth Plus</a>
       <a href="#destek">Destek</a>
       <a href="DISCORD_DESTEK_LINKIN" target="_blank">Discord</a>
     </div>
@@ -1283,18 +1766,17 @@ footer {
 
 <script>
 /* =====================================
-   RED RAIN EFFECT
-   Top-left to bottom-right diagonal
+   CHRISTMAS SNOW EFFECT
 ===================================== */
 
-const canvas = document.getElementById("rain");
+const canvas = document.getElementById("snow");
 const ctx = canvas.getContext("2d");
 
-let width;
-let height;
-let drops = [];
+let width = 0;
+let height = 0;
+let flakes = [];
 
-function resizeRain() {
+function resizeSnow() {
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
   width = window.innerWidth;
@@ -1305,54 +1787,57 @@ function resizeRain() {
 
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  const count = Math.min(210, Math.floor(width / 6));
+  const count = Math.min(170, Math.floor(width / 7));
 
-  drops = Array.from({ length: count }, () => ({
-    x: Math.random() * (width + 200) - 100,
+  flakes = Array.from({ length: count }, () => ({
+    x: Math.random() * width,
     y: Math.random() * height,
-    length: 12 + Math.random() * 32,
-    speed: 2.5 + Math.random() * 5,
-    opacity: .13 + Math.random() * .38,
-    thickness: Math.random() > .85 ? 1.5 : .8
+    radius: 1 + Math.random() * 2.5,
+    speed: .6 + Math.random() * 1.5,
+    drift: (Math.random() - .5) * .7,
+    opacity: .35 + Math.random() * .6,
+    phase: Math.random() * Math.PI * 2
   }));
 }
 
-function drawRain() {
+let snowTime = 0;
+
+function drawSnow() {
   ctx.clearRect(0, 0, width, height);
+  snowTime += .01;
 
-  for (const drop of drops) {
-    ctx.beginPath();
+  for (const flake of flakes) {
+    flake.phase += .012;
 
-    ctx.strokeStyle = `rgba(235, 30, 48, ${drop.opacity})`;
-    ctx.lineWidth = drop.thickness;
+    const sway = Math.sin(flake.phase + snowTime) * .45;
 
-    // Çapraz çizgi
-    ctx.moveTo(drop.x, drop.y);
-    ctx.lineTo(
-      drop.x + drop.length * .8,
-      drop.y + drop.length * .6
-    );
+    flake.x += flake.drift + sway;
+    flake.y += flake.speed;
 
-    ctx.stroke();
-
-    // Sağ ve aşağı hareket
-    drop.x += drop.speed * 1.1;
-    drop.y += drop.speed * .8;
-
-    // Ekranın dışına çıkınca yeniden başlat
-    if (drop.x > width + 100 || drop.y > height + 60) {
-      drop.x = Math.random() * (width + 100) - 150;
-      drop.y = -50 - Math.random() * 100;
+    if (flake.y > height + 10) {
+      flake.y = -10;
+      flake.x = Math.random() * width;
     }
+
+    if (flake.x > width + 10) flake.x = -10;
+    if (flake.x < -10) flake.x = width + 10;
+
+    ctx.beginPath();
+    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(245,250,255,${flake.opacity})`;
+    ctx.shadowColor = "rgba(220,240,255,.5)";
+    ctx.shadowBlur = 5;
+    ctx.fill();
   }
 
-  requestAnimationFrame(drawRain);
+  ctx.shadowBlur = 0;
+  requestAnimationFrame(drawSnow);
 }
 
-window.addEventListener("resize", resizeRain);
+window.addEventListener("resize", resizeSnow);
 
-resizeRain();
-drawRain();
+resizeSnow();
+drawSnow();
 
 
 /* =====================================
@@ -1387,14 +1872,12 @@ moveShadow();
 
 /* =====================================
    BACKGROUND PARALLAX
-   Mouse movement gently moves the scene
 ===================================== */
 
 const background = document.getElementById("backgroundGlow");
 
 let targetX = 0;
 let targetY = 0;
-
 let positionX = 0;
 let positionY = 0;
 
@@ -1423,12 +1906,39 @@ moveBackground();
 
 
 /* =====================================
+   SNOW ON CARDS
+   Cursor approaches -> snow disappears
+===================================== */
+
+const snowyElements = document.querySelectorAll(".snowy");
+
+window.addEventListener("mousemove", event => {
+  snowyElements.forEach(element => {
+    const rect = element.getBoundingClientRect();
+
+    const nearestX = Math.max(rect.left, Math.min(event.clientX, rect.right));
+    const nearestY = Math.max(rect.top, Math.min(event.clientY, rect.bottom));
+
+    const distance = Math.hypot(
+      event.clientX - nearestX,
+      event.clientY - nearestY
+    );
+
+    if (distance < 65) {
+      element.classList.add("snow-cleared");
+    } else {
+      element.classList.remove("snow-cleared");
+    }
+  });
+});
+
+
+/* =====================================
    LIVE UPTIME COUNTER
 ===================================== */
 
-// Başlangıç değeri: 15 saat 27 dakika 14 saniye
-// Bu sayaç sayfa açıldığında başlar.
-// Gerçek bot uptime bilgisi için API gerekir.
+// Başlangıç değeri: 15 saat 27 dakika 14 saniye.
+// Gerçek bot uptime bilgisi için sunucu API bağlantısı gerekir.
 
 const uptimeElement = document.getElementById("uptime");
 
@@ -1447,6 +1957,35 @@ function updateUptime() {
 
 updateUptime();
 setInterval(updateUptime, 1000);
+
+
+/* =====================================
+   COMMAND SEARCH
+===================================== */
+
+const commandSearch = document.getElementById("commandSearch");
+const commandItems = document.querySelectorAll(".command");
+const commandCount = document.getElementById("commandCount");
+const noResults = document.getElementById("noResults");
+
+function filterCommands() {
+  const query = commandSearch.value.toLocaleLowerCase("tr").trim();
+  let visible = 0;
+
+  commandItems.forEach(item => {
+    const content = item.textContent.toLocaleLowerCase("tr");
+    const matches = content.includes(query);
+
+    item.style.display = matches ? "flex" : "none";
+
+    if (matches) visible++;
+  });
+
+  commandCount.textContent = `${visible} komut listeleniyor.`;
+  noResults.style.display = visible === 0 ? "block" : "none";
+}
+
+commandSearch.addEventListener("input", filterCommands);
 
 
 /* =====================================
@@ -1475,9 +2014,9 @@ document.querySelectorAll(".reveal").forEach(element => {
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
-    canvas.style.opacity = ".25";
+    canvas.style.opacity = ".35";
   } else {
-    canvas.style.opacity = ".75";
+    canvas.style.opacity = "1";
   }
 });
 </script>
