@@ -64,3 +64,33 @@ API şu aşamada giriş, profil ve güvenli sunucu listelemesini sağlar. Sunucu
 ## Şu anki yayın durumu
 
 Frontend dosyaları GitHub'a kaydedildi. Discord girişinin çalışması için `API_BASE_URL` doldurulmalı ve `dashboard_api.py` bot ile birlikte HTTPS üzerinden erişilebilir bir adreste çalıştırılmalıdır. API adresi hazır olmadan giriş düğmesi kurulum mesajı gösterir; sahte bir profil veya sunucu listesi göstermez.
+
+
+## Eternodes yayınlama notu
+
+Eternodes'un güncel plan açıklamasına göre ücretsiz sunucuda bir ana port ve HTTPS destekli bir alt alan adı bulunur. Bu API, ayrı bir ikinci bot süreci açmak yerine Morveth botuyla aynı Python sürecinde çalıştırılacak ve Eternodes'un ana portuna bağlanacaktır.
+
+1. Eternodes panelinde sunucuya ait ücretsiz HTTPS alt alan adını oluşturun/etkinleştirin.
+2. Sunucunun ana port bilgisini panelden alın. Bu portu `DASHBOARD_API_PORT` ortam değişkenine girin. Panel `PORT` ortam değişkenini kendisi sağlıyorsa ayrıca `DASHBOARD_API_PORT` gerekmez.
+3. `dashboard_api.py` dosyasını `bot.py` ile aynı klasöre yükleyin.
+4. MorvethBot sınıfının `setup_hook` metodunun en sonuna, diğer cog ve kalıcı view kayıtlarının ardından şu kodu ekleyin:
+
+```python
+from dashboard_api import start_dashboard_api
+await start_dashboard_api(self)
+```
+
+5. Eternodes Variables bölümüne şu değişkenleri ekleyin:
+
+```text
+DISCORD_CLIENT_ID=1587556059688472636
+DASHBOARD_REDIRECT_URI=https://morvethbot.github.io/Morveth/dashboard.html
+DASHBOARD_ALLOWED_ORIGIN=https://morvethbot.github.io
+DASHBOARD_API_PORT=<Eternodes ana port numarası>
+```
+
+6. Alt alan adının HTTPS adresi hazır olduğunda, bu adresi `dashboard-config.js` içindeki `API_BASE_URL` alanına yazın. Örnek biçim: `https://ornek-alt-alan-adi.eternodes.fr` (bu yalnızca biçim örneğidir; gerçek adres panelin verdiği adrestir).
+
+API adresi tarayıcıdan erişilebilir olmadan Discord girişi etkinleşmez. Bot tokeni, Discord Client Secret veya Neon veritabanı bağlantı adresi hiçbir zaman `dashboard-config.js` dosyasına yazılmamalıdır.
+
+Not: Botun `setup_hook` kodu bu web deposunda bulunmadığı için Eternodes'taki gerçek `bot.py` dosyasına otomatik olarak eklenmiş değildir. Yukarıdaki küçük entegrasyon satırları bot dosyasına uygulanmalıdır.
