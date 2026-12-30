@@ -86,3 +86,8 @@ h1 em,h2 em{font-style:normal;color:transparent;background:linear-gradient(95deg
   .site-auth-profile span,.site-auth-profile i{display:none}
   .site-auth-profile img{width:27px;height:27px}
 }
+
+@media(max-width:1000px){
+  .site-add-bot-link{display:none!important}
+  .nav-links{gap:18px}
+}
