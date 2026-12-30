@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Morveth Dashboard — Discord sunucularını güvenli şekilde yönet.">
+<title>Dashboard — Morveth</title>
+<link rel="icon" type="image/svg+xml" href="morveth-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-page">
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav-shell" aria-label="Dashboard gezinme">
+  <a class="brand" href="index.html" aria-label="Morveth ana sayfa"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="ozellikler.html">Özellikler</a>
+    <a href="komutlar.html">Komutlar</a>
+  </div>
+  <div class="nav-actions dashboard-nav-actions">
+    <a class="nav-discord" href="index.html">Siteye dön <span>↗</span></a>
+    <button class="button button-primary dashboard-login" id="discordLoginButton" type="button">Discord ile Giriş <span>↗</span></button>
+    <div class="account-chip" id="accountChip" hidden>
+      <img id="accountAvatar" alt="" width="30" height="30">
+      <span id="accountName"></span>
+      <button id="logoutButton" type="button" aria-label="Çıkış yap" title="Çıkış yap">×</button>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="dashboard-main section-wrap">
+  <section class="dashboard-heading reveal">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-pulse"></span> MORVETH CONTROL CENTER</div>
+      <h1>Sunucuların.<br><em>Senin kontrolünde.</em></h1>
+      <p class="dashboard-lead">Discord hesabınla giriş yap. Yalnızca Morveth'in bulunduğu ve yönetme yetkisine sahip olduğun sunucular burada listelenir.</p>
+    </div>
+    <div class="dashboard-heading-mark" aria-hidden="true">M</div>
+  </section>
+
+  <section class="dashboard-status reveal" aria-live="polite">
+    <div class="status-icon">◈</div>
+    <div class="status-copy">
+      <b id="statusTitle">Güvenli bağlantı bekleniyor</b>
+      <p id="statusMessage">Dashboard bağlantısı yapılandırıldığında Discord hesabın doğrulanır ve sunucu listen hazırlanır.</p>
+    </div>
+    <span class="status-pill" id="statusPill">KURULUM</span>
+  </section>
+
+  <section class="dashboard-content reveal">
+    <div class="dashboard-section-head">
+      <div>
+        <span class="eyebrow eyebrow-muted">SUNUCU SEÇİMİ</span>
+        <h2>Yönetilebilir sunucular</h2>
+      </div>
+      <span class="server-count" id="serverCount">— sunucu</span>
+    </div>
+
+    <div class="dashboard-login-card" id="loginCard">
+      <div class="login-card-mark">M</div>
+      <div class="login-card-copy">
+        <h3>Discord hesabını bağla</h3>
+        <p>Hesap bilgilerin doğrulandıktan sonra yalnızca Morveth'in bulunduğu ve sende <strong>Sunucuyu Yönet</strong> veya <strong>Yönetici</strong> izni olan sunucular gösterilir.</p>
+      </div>
+      <button class="button button-primary" id="loginCardButton" type="button">Discord ile devam et <span>↗</span></button>
+    </div>
+
+    <div class="guild-grid" id="guildGrid" hidden></div>
+    <div class="guild-empty" id="guildEmpty" hidden>
+      <div class="empty-mark">⌁</div>
+      <h3>Henüz gösterilecek sunucu yok</h3>
+      <p>Morveth'in kurulu olduğu ve yönetim yetkin bulunan bir sunucu bu hesapta bulunamadı.</p>
+    </div>
+  </section>
+
+  <section class="dashboard-install reveal" id="botu-ekle">
+    <div>
+      <span class="eyebrow">MORVETH'I SUNUCUNA EKLE</span>
+      <h2>Henüz Morveth yok mu?<br><em>Hemen ekle.</em></h2>
+      <p>Discord'un kendi yetkilendirme ekranı açılır. Botu yalnızca yönetme yetkin olan sunuculara ekleyebilirsin.</p>
+    </div>
+    <a class="button button-primary" id="addBotButton" href="#" aria-disabled="true">Botu Discord'a Ekle <span>↗</span></a>
+  </section>
+
+  <p class="dashboard-footnote">Gizlilik: Discord erişim belirteci yalnızca bu sekmenin oturum belleğinde tutulur. Bot anahtarı veya veritabanı parolası tarayıcıya gönderilmez.</p>
+</main>
+
+<footer class="footer section-wrap dashboard-footer">
+  <div class="footer-main"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a><p>Sunucu yönetimi için tasarlanmış<br>çok yönlü Discord botu.</p></div>
+  <div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><a href="gizlilik.html">Gizlilik politikası</a></div>
+</footer>
+
+<script src="site.js"></script>
+<script src="effects.js"></script>
+<script src="dashboard-config.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
