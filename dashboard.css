@@ -1,0 +1,51 @@
+/* MORVETH DASHBOARD — scoped styles; main site styles remain untouched */
+[hidden]{display:none!important}
+.dashboard-main{padding-top:132px;padding-bottom:68px;min-height:75vh}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:44px 0 38px}
+.dashboard-heading h1{font:700 clamp(38px,6vw,66px)/1.02 var(--display);letter-spacing:-.065em;margin:18px 0}
+.dashboard-heading h1 em,.dashboard-install h2 em{font-style:normal;color:var(--red2)}
+.dashboard-lead{max-width:650px;color:var(--muted);font-size:16px}
+.dashboard-heading-mark{width:118px;height:118px;flex:0 0 118px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:30px;background:linear-gradient(145deg,rgba(227,38,59,.2),rgba(20,20,25,.6));box-shadow:0 20px 80px rgba(227,38,59,.12);font:700 72px/.9 var(--display);color:#fff}
+.dashboard-nav-actions{gap:10px}
+.dashboard-login{white-space:nowrap;border:0;cursor:pointer}
+.account-chip{display:flex;align-items:center;gap:9px;padding:5px 8px 5px 5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.045);font-size:12px;font-weight:700;max-width:210px}
+.account-chip img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+.account-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px}
+.account-chip button{width:25px;height:25px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:var(--text);font-size:18px;cursor:pointer}
+.dashboard-status{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(110deg,rgba(227,38,59,.09),rgba(20,20,25,.78));margin-bottom:54px}
+.status-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--red-soft);color:var(--red2);font-size:21px;flex:0 0 42px}
+.status-copy{min-width:0;flex:1}
+.status-copy b{display:block;font-size:14px}
+.status-copy p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.status-pill,.server-count{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--red2);white-space:nowrap}
+.dashboard-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.dashboard-section-head h2{font:600 clamp(24px,3vw,32px)/1.2 var(--display);letter-spacing:-.045em;margin-top:8px}
+.server-count{color:var(--muted);letter-spacing:.04em}
+.dashboard-login-card{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:18px;padding:24px;border:1px solid var(--line);border-radius:19px;background:rgba(20,20,25,.72);box-shadow:0 22px 70px rgba(0,0,0,.13)}
+.login-card-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#fa4055,#781323);font:700 34px var(--display);box-shadow:0 8px 28px rgba(227,38,59,.18)}
+.login-card-copy h3{font:600 18px var(--display);margin-bottom:4px}
+.login-card-copy p{color:var(--muted);font-size:13px;max-width:650px}
+.dashboard-login-card .button{white-space:nowrap;border:0;cursor:pointer}
+.guild-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.guild-card{display:flex;align-items:center;gap:13px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(20,20,25,.76);transition:border-color .2s,transform .2s,background .2s}
+.guild-card:hover{border-color:rgba(227,38,59,.38);background:rgba(28,20,25,.88);transform:translateY(-2px)}
+.guild-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border-radius:15px;background:var(--surface2);color:#fff;font:700 16px var(--display)}
+.guild-icon img{width:100%;height:100%;object-fit:cover}
+.guild-meta{min-width:0}
+.guild-meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.guild-meta span{color:var(--muted);font-size:11px}
+.guild-empty{padding:44px 20px;text-align:center;border:1px dashed rgba(255,255,255,.14);border-radius:18px;background:rgba(20,20,25,.4)}
+.empty-mark{font-size:32px;color:var(--red2);margin-bottom:10px}
+.guild-empty h3{font:600 19px var(--display)}
+.guild-empty p{max-width:480px;margin:7px auto 0;color:var(--muted);font-size:13px}
+.dashboard-install{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:66px;padding:30px;border:1px solid rgba(227,38,59,.2);border-radius:20px;background:radial-gradient(ellipse at 0 0,rgba(227,38,59,.12),transparent 60%),rgba(20,20,25,.66)}
+.dashboard-install h2{font:600 clamp(25px,3vw,34px)/1.12 var(--display);letter-spacing:-.045em;margin:12px 0}
+.dashboard-install p{max-width:620px;color:var(--muted);font-size:13px}
+.dashboard-install .button{white-space:nowrap}
+.dashboard-install .button[aria-disabled="true"]{opacity:.48;pointer-events:none}
+.dashboard-footnote{margin-top:20px;color:var(--subtle);font-size:11px;text-align:center}
+.dashboard-footer{padding-bottom:26px}
+.dashboard-footer .footer-bottom{display:flex;justify-content:space-between;gap:15px}
+.dashboard-footer .footer-bottom a{color:var(--muted)}
+@media(max-width:900px){.dashboard-heading-mark{width:90px;height:90px;flex-basis:90px;font-size:56px}.guild-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-nav-actions>.nav-discord{display:none}}
+@media(max-width:640px){.dashboard-main{padding-top:110px}.dashboard-heading{padding-top:30px}.dashboard-heading-mark{display:none}.dashboard-lead{font-size:14px}.dashboard-status{align-items:flex-start}.status-pill{display:none}.dashboard-login-card{grid-template-columns:48px minmax(0,1fr);padding:18px}.login-card-mark{width:48px;height:48px;font-size:28px}.dashboard-login-card .button{grid-column:1/-1;width:100%;justify-content:center}.guild-grid{grid-template-columns:1fr}.dashboard-install{align-items:flex-start;flex-direction:column;padding:23px}.dashboard-install .button{width:100%;justify-content:center}.account-chip{max-width:150px}.account-chip span{max-width:76px}.dashboard-footer .footer-bottom{flex-direction:column}}
