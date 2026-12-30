@@ -49,3 +49,12 @@
 .dashboard-footer .footer-bottom a{color:var(--muted)}
 @media(max-width:900px){.dashboard-heading-mark{width:90px;height:90px;flex-basis:90px;font-size:56px}.guild-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-nav-actions>.nav-discord{display:none}}
 @media(max-width:640px){.dashboard-main{padding-top:110px}.dashboard-heading{padding-top:30px}.dashboard-heading-mark{display:none}.dashboard-lead{font-size:14px}.dashboard-status{align-items:flex-start}.status-pill{display:none}.dashboard-login-card{grid-template-columns:48px minmax(0,1fr);padding:18px}.login-card-mark{width:48px;height:48px;font-size:28px}.dashboard-login-card .button{grid-column:1/-1;width:100%;justify-content:center}.guild-grid{grid-template-columns:1fr}.dashboard-install{align-items:flex-start;flex-direction:column;padding:23px}.dashboard-install .button{width:100%;justify-content:center}.account-chip{max-width:150px}.account-chip span{max-width:76px}.dashboard-footer .footer-bottom{flex-direction:column}}
+
+/* Per-guild dashboard action */
+.guild-meta{flex:1;min-width:0}
+.guild-actions{margin-left:auto;flex:0 0 auto}
+.guild-manage{display:inline-flex;align-items:center;justify-content:center;min-height:37px;padding:0 13px;border:1px solid rgba(227,38,59,.34);border-radius:10px;background:rgba(227,38,59,.10);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.guild-manage::after{content:"↗";margin-left:8px;color:var(--red2);font-size:14px}
+.guild-manage:hover{transform:translateY(-1px);background:rgba(227,38,59,.2);border-color:rgba(227,38,59,.65)}
+.guild-manage[aria-disabled="true"]{opacity:.45;pointer-events:none}
+@media(max-width:640px){.guild-card{gap:10px;padding:13px}.guild-icon{width:42px;height:42px;flex-basis:42px}.guild-manage{min-height:34px;padding:0 10px;font-size:10px}}
