@@ -198,7 +198,10 @@
   function configureInvite() {
     const addButton = el('addBotButton');
     if (!addButton) return;
-    if (CLIENT_ID) {
+    if (config.BOT_INVITE_URL) {
+      addButton.href = config.BOT_INVITE_URL;
+      addButton.removeAttribute('aria-disabled');
+    } else if (CLIENT_ID) {
       const params = new URLSearchParams({client_id: CLIENT_ID, scope: 'bot applications.commands'});
       addButton.href = 'https://discord.com/oauth2/authorize?' + params.toString();
       addButton.removeAttribute('aria-disabled');
@@ -214,8 +217,12 @@
 
   configureInvite();
 
-  const oauthError = new URLSearchParams(location.search).get('error');
-  if (oauthError) {
+  const initialParams = new URLSearchParams(location.search);
+  const oauthError = initialParams.get('error');
+  if (initialParams.get('login') === '1' && !initialParams.get('code') && !oauthError) {
+    history.replaceState({}, document.title, REDIRECT_URI);
+    beginLogin();
+  } else if (oauthError) {
     history.replaceState({}, document.title, REDIRECT_URI);
     setStatus('Discord girişi iptal edildi', 'Discord yetkilendirmesi tamamlanmadı. İstersen yeniden deneyebilirsin.', 'İPTAL');
   } else {
