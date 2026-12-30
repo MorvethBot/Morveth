@@ -35,10 +35,14 @@ async def _cors(request: web.Request, handler):
     if origin and origin != allowed_origin:
         raise web.HTTPForbidden(text="Origin not allowed.")
 
-    if request.method == "OPTIONS":
-        response = web.Response(status=204)
-    else:
-        response = await handler(request)
+    try:
+        if request.method == "OPTIONS":
+            response = web.Response(status=204)
+        else:
+            response = await handler(request)
+    except web.HTTPException as exc:
+        # Keep the HTTP status while allowing the approved frontend to read the error.
+        response = exc
 
     if origin == allowed_origin:
         response.headers["Access-Control-Allow-Origin"] = allowed_origin
@@ -109,7 +113,7 @@ async def oauth_exchange(request: web.Request):
 
     async with aiohttp.ClientSession() as session:
         async with session.post(
-            f"{DISCORD_API}/oauth2/token",
+            "https://discord.com/api/oauth2/token",
             data=form,
             headers={"Content-Type": "application/x-www-form-urlencoded"},
             timeout=aiohttp.ClientTimeout(total=15),
