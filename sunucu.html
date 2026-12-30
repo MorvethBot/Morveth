@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Morveth sunucu kontrol paneli.">
+<title>Sunucu Dashboard — Morveth</title>
+<link rel="icon" type="image/svg+xml" href="morveth-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="sunucu.css">
+<link rel="stylesheet" href="morveth-ai.css">
+</head>
+<body class="dashboard-page server-dashboard-page">
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav-shell" aria-label="Sunucu paneli gezinme">
+  <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
+  <div class="nav-actions dashboard-nav-actions">
+    <a class="nav-discord" href="dashboard.html">Tüm sunucular <span>↗</span></a>
+    <div class="account-chip" id="serverAccount" hidden>
+      <img id="serverAvatar" alt="" width="30" height="30">
+      <span id="serverAccountName"></span>
+      <button id="serverLogout" type="button" aria-label="Çıkış yap" title="Çıkış yap">×</button>
+    </div>
+  </div>
+</nav>
+
+<main class="server-main section-wrap">
+  <div class="server-breadcrumb"><a href="dashboard.html">Dashboard</a><span>/</span><span>Sunucu kontrol paneli</span></div>
+  <section class="server-hero">
+    <div class="server-identity">
+      <div class="server-large-icon" id="serverIcon">M</div>
+      <div>
+        <div class="eyebrow"><span class="eyebrow-pulse"></span> MORVETH SERVER CONTROL</div>
+        <h1 id="serverName">Sunucu doğrulanıyor...</h1>
+        <p id="serverSubtitle">Discord yetkin kontrol ediliyor.</p>
+      </div>
+    </div>
+    <div class="server-health" id="serverHealth"><span class="health-dot"></span><span>Kontrol ediliyor</span></div>
+  </section>
+
+  <section class="server-notice" id="serverLoading" aria-live="polite">
+    <b>Sunucu erişimi doğrulanıyor</b>
+    <p>Discord oturumun ve sunucu yönetim yetkin kontrol ediliyor.</p>
+  </section>
+  <section class="server-notice server-notice-error" id="serverDenied" hidden aria-live="polite">
+    <b id="serverDeniedTitle">Bu sunucuya erişilemiyor</b>
+    <p id="serverDeniedText">Devam etmek için Discord ile giriş yap ve yetkilerini doğrula.</p>
+    <a class="button button-primary" href="dashboard.html">Dashboard'a dön</a>
+  </section>
+
+  <div id="serverContent" hidden>
+    <section class="server-summary-grid">
+      <article class="server-summary-card"><span>BOT DURUMU</span><b id="botState">Kontrol ediliyor</b><small>Discord bağlantısı</small></article>
+      <article class="server-summary-card"><span>ERİŞİM</span><b>Doğrulandı</b><small>Yönetim yetkisi kontrol edildi</small></article>
+      <article class="server-summary-card"><span>SUNUCU</span><b id="serverShortId">—</b><small>Discord sunucu kimliği</small></article>
+    </section>
+
+    <section class="server-modules-section">
+      <div class="server-section-heading">
+        <div><span class="eyebrow eyebrow-muted">KONTROL MERKEZİ</span><h2>Sunucu ayarları</h2></div>
+        <span class="server-ready-label">PANEL ALANI HAZIR</span>
+      </div>
+      <div class="server-module-grid">
+        <article class="server-module-card"><div class="module-symbol">⚙</div><div><b>Genel Ayarlar</b><p>Sunucuya özel temel Morveth yapılandırması.</p></div><span class="module-state">Bağlanacak</span></article>
+        <article class="server-module-card"><div class="module-symbol">⌁</div><div><b>Moderasyon</b><p>Moderasyon komutları ve otomatik denetim seçenekleri.</p></div><span class="module-state">Bağlanacak</span></article>
+        <article class="server-module-card"><div class="module-symbol">◈</div><div><b>Güvenlik</b><p>Davet, spam ve sunucu koruma ayarları.</p></div><span class="module-state">Bağlanacak</span></article>
+        <article class="server-module-card"><div class="module-symbol">✦</div><div><b>Karşılama</b><p>Yeni üye mesajları ve karşılama kanalı.</p></div><span class="module-state">Bağlanacak</span></article>
+        <article class="server-module-card"><div class="module-symbol">▤</div><div><b>Destek Sistemi</b><p>Ticket ve destek kanalı yapılandırması.</p></div><span class="module-state">Bağlanacak</span></article>
+        <article class="server-module-card"><div class="module-symbol">♫</div><div><b>Ses Kanalları</b><p>Özel ses odaları ve oda yönetimi.</p></div><span class="module-state">Bağlanacak</span></article>
+      </div>
+      <p class="server-build-note">Bu sayfa seçtiğin sunucuya özel olarak açıldı ve erişimin doğrulandı. Ayarları gerçekten değiştirebilmek için sıradaki aşamada bu bölümleri botun <code>VERI</code> yapılandırmasına ve güvenli API uçlarına bağlayacağız.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer section-wrap dashboard-footer server-footer">
+  <div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><a href="dashboard.html">Sunucu listesine dön</a></div>
+</footer>
+
+<script src="site.js"></script>
+<script src="effects.js"></script>
+<script src="dashboard-config.js"></script>
+<script src="sunucu.js"></script>
+<script src="morveth-ai.js"></script>
+</body>
+</html>
