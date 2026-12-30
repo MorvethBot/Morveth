@@ -2,7 +2,7 @@
   'use strict';
 
   const config = window.MORVETH_DASHBOARD_CONFIG || {};
-  const API_BASE = String(config.API_BASE_URL || '').trim().replace(/\\/+$/, '');
+  const API_BASE = String(config.API_BASE_URL || '').trim().replace(/\/+$/, '');
   const TOKEN_KEY = 'morveth.dashboard.access';
 
   const login = document.getElementById('siteAuthLogin');
@@ -12,8 +12,8 @@
 
   if (!login || !profile) return;
 
-  // The real OAuth flow is completed on dashboard.html; this shared header
-  // only displays a profile after the API has revalidated the session with Discord.
+  // Complete OAuth on dashboard.html. This shared header shows the profile
+  // only after the API revalidates the session with Discord.
   const token = sessionStorage.getItem(TOKEN_KEY);
   if (!token || !API_BASE) return;
 
