@@ -87,7 +87,19 @@
       const caption = document.createElement('span');
       caption.textContent = 'Morveth kurulu • Yönetim yetkin doğrulandı';
       meta.append(title, caption);
-      card.append(icon, meta);
+      const actions = document.createElement('div');
+      actions.className = 'guild-actions';
+      const manage = document.createElement('a');
+      manage.className = 'guild-manage';
+      manage.href = 'sunucu.html?guild_id=' + encodeURIComponent(String(guild.id || ''));
+      manage.textContent = 'Dashboard';
+      manage.setAttribute('aria-label', (guild.name || 'Sunucu') + ' dashboard sayfasını aç');
+      if (!guild.id) {
+        manage.removeAttribute('href');
+        manage.setAttribute('aria-disabled', 'true');
+      }
+      actions.append(manage);
+      card.append(icon, meta, actions);
       grid.append(card);
     }
     grid.hidden = false;
