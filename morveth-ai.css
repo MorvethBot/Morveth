@@ -1,0 +1,24 @@
+/* MORVETH AI — fixed-answer help widget */
+.morveth-ai{position:fixed;right:22px;bottom:22px;z-index:140;font-family:var(--font,system-ui,sans-serif)}
+.morveth-ai-launch{display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 17px 7px 8px;border:1px solid rgba(255,82,101,.42);border-radius:999px;background:linear-gradient(120deg,#e3263b,#8f1428);color:#fff;box-shadow:0 12px 38px rgba(0,0,0,.4),0 5px 22px rgba(227,38,59,.24);font-size:12px;font-weight:900;cursor:pointer}
+.morveth-ai-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(10,10,13,.28);border:1px solid rgba(255,255,255,.2);font:700 21px var(--display,system-ui)}
+.morveth-ai-launch small{display:block;font-size:9px;font-weight:600;opacity:.78;letter-spacing:.04em}
+.morveth-ai-panel{position:absolute;right:0;bottom:66px;width:min(360px,calc(100vw - 28px));height: min(490px, calc(100dvh - 115px));display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:19px;background:rgba(13,13,17,.97);box-shadow:0 24px 90px rgba(0,0,0,.58);backdrop-filter:blur(24px)}
+.morveth-ai-head{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(110deg,rgba(227,38,59,.16),rgba(20,20,25,.3))}
+.morveth-ai-head-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#fa4055,#781323);font:700 22px var(--display,system-ui)}
+.morveth-ai-head-copy{min-width:0;flex:1}
+.morveth-ai-head-copy b{display:block;font-size:13px}
+.morveth-ai-head-copy span{display:block;color:#aaa5af;font-size:10px}
+.morveth-ai-close{width:30px;height:30px;border:0;border-radius:9px;background:rgba(255,255,255,.07);color:#fff;font-size:19px;cursor:pointer}
+.morveth-ai-messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:15px}
+.morveth-ai-message{max-width:88%;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:#19191f;color:#eee;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.morveth-ai-message.user{align-self:flex-end;background:rgba(227,38,59,.17);border-color:rgba(227,38,59,.23)}
+.morveth-ai-message.bot{align-self:flex-start}
+.morveth-ai-quick{display:flex;gap:7px;overflow:auto;padding:0 14px 11px;scrollbar-width:none}
+.morveth-ai-quick button{flex:0 0 auto;padding:7px 10px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.04);color:#ddd;font-size:10px;cursor:pointer}
+.morveth-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+.morveth-ai-input{min-width:0;flex:1;height:41px;padding:0 12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;outline:none;background:#101015;color:#fff;font-size:12px}
+.morveth-ai-input:focus{border-color:rgba(255,82,101,.6)}
+.morveth-ai-send{width:42px;height:41px;border:0;border-radius:10px;background:#d9233a;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.morveth-ai-note{padding:0 14px 11px;color:#716d77;font-size:9px;text-align:center}
+@media(max-width:480px){.morveth-ai{right:12px;bottom:12px}.morveth-ai-launch{min-height:49px}.morveth-ai-panel{bottom:59px;right:-2px}}
