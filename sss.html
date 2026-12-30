@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Morveth; gelişmiş Discord sunucu koruması, moderasyon, yapay zekâ, destek, özel ses odaları ve topluluk araçlarını tek merkezde birleştirir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morveth — Sunucunun kontrol merkezi">
+<meta property="og:description" content="173 komut ve alt komut. Güvenlik, yönetim, AI ve topluluk sistemleri tek botta.">
+<title>SSS — Morveth</title>
+<link rel="icon" type="image/svg+xml" href="morveth-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav-shell" aria-label="Ana gezinme">
+  <a class="brand" href="index.html" aria-label="Morveth ana sayfa"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="ozellikler.html">Özellikler</a>
+    <a href="koruma.html">Koruma</a>
+    <a href="yapay-zeka.html">Yapay Zekâ</a>
+    <a href="komutlar.html">Komutlar</a>
+    <a href="sss.html" class="active" aria-current="page">SSS</a>
+    <a href="gizlilik.html">Gizlilik</a>
+  </div>
+  <div class="nav-actions">
+    <a class="nav-discord" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="top" class="page-sss">
+<section id="sss" class="faq-section section-wrap section-space">
+  <div class="section-heading reveal"><div><span class="eyebrow eyebrow-muted">YARDIM MERKEZİ</span><h2>Merak edilenler.</h2></div><p>Kurulum, komut kullanımı ve özellikler hakkında hızlı yanıtlar.</p></div>
+  <div class="faq-list">
+    <details class="faq-item reveal"><summary>Morveth'in komutları nasıl çalışır?</summary><p>Varsayılan prefix <code>mv!</code> şeklindedir. Örneğin kontrol menüsünü açmak için <code>mv!menu</code> yazabilirsin. Sunucu sahibi prefix'i değiştirebilir.</p></details>
+    <details class="faq-item reveal"><summary>Kontrol menüsünü nasıl açarım?</summary><p>Sunucuda <code>mv!menu</code> komutunu kullan. Menü içinden güvenlik, görünüm, AI, modüller, loglar ve diğer sistem ayarlarına ulaşabilirsin.</p></details>
+    <details class="faq-item reveal"><summary>Her sunucu aynı ayarları mı kullanır?</summary><p>Hayır. Kodda sunucu kimliğine göre ayrı yapılandırma tutulur. Prefix, korumalar, modüller, renkler ve AI tercihleri sunucu bazında yönetilir.</p></details>
+    <details class="faq-item reveal"><summary>AI özellikleri için ne gerekir?</summary><p>AI yanıtları için Groq API anahtarının botun çalıştığı ortamda yapılandırılmış olması gerekir. AI özellikleri kapatılabilir; model ve davranış stili sunucu ayarlarından seçilebilir.</p></details>
+    <details class="faq-item reveal"><summary>Bütün özellikler kurulumdan sonra otomatik mi açılır?</summary><p>Hayır. Bazı sistemlerin kanalı, rolü veya kategorisi seçilmelidir. Güvenlik ve özellik modüllerinin durumları da sunucu menüsünden yönetilebilir.</p></details>
+    <details class="faq-item reveal"><summary>Morveth'i sunucuma eklemek için ne yapmalıyım?</summary><p>Bu pakette doğrudan bot davet bağlantısı bulunmuyor. Bot hakkında bilgi ve kurulum talebi için Morveth destek sunucusuna katılabilirsin.</p></details>
+  </div>
+</section>
+<section class="plus-section section-wrap section-space">
+  <div class="plus-card reveal"><div><span class="eyebrow">NEXT CHAPTER</span><h2>Morveth <em>Plus.</em></h2><p>Yeni deneyim ve ayrıcalıklar üzerinde çalışılıyor. Ayrıntılar hazır olduğunda burada duyurulacak.</p></div><div class="plus-mark"><span>PLUS</span><b>+</b></div><span class="plus-status">YAKINDA</span></div>
+</section>
+<section class="final-cta section-wrap reveal">
+  <div class="final-cta-inner"><span class="eyebrow">YOUR SERVER. YOUR RULES.</span><h2>Sunucunu bir üst<br><em>seviyeye taşı.</em></h2><p>Morveth'in sistemlerini keşfet, komut kütüphanesini incele ve destek topluluğuna katıl.</p><a class="button button-primary" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusuna katıl <span>↗</span></a></div>
+</section>
+<nav class="pager section-wrap" aria-label="Sayfalar arası"><a href="komutlar.html"><small>← ÖNCEKİ</small><b>Komutlar</b></a><a href="gizlilik.html"><small>SONRAKİ →</small><b>Gizlilik</b></a></nav>
+</main>
+
+<footer class="footer section-wrap"><div class="footer-main"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a><p>Sunucu yönetimi için tasarlanmış<br>çok yönlü Discord botu.</p></div><div class="footer-links"><div><b>Keşfet</b><a href="ozellikler.html">Özellikler</a><a href="koruma.html">Koruma</a><a href="komutlar.html">Komutlar</a></div><div><b>Yardım</b><a href="sss.html">SSS</a><a href="gizlilik.html">Gizlilik politikası</a><a href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu ↗</a></div></div><div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><span>BU TOPLULUK İÇİN, BU TOPLULUKLA.</span></div></footer>
+
+<script src="site.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>

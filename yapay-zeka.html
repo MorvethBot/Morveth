@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Morveth; gelişmiş Discord sunucu koruması, moderasyon, yapay zekâ, destek, özel ses odaları ve topluluk araçlarını tek merkezde birleştirir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morveth — Sunucunun kontrol merkezi">
+<meta property="og:description" content="173 komut ve alt komut. Güvenlik, yönetim, AI ve topluluk sistemleri tek botta.">
+<title>Yapay Zekâ — Morveth</title>
+<link rel="icon" type="image/svg+xml" href="morveth-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav-shell" aria-label="Ana gezinme">
+  <a class="brand" href="index.html" aria-label="Morveth ana sayfa"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="ozellikler.html">Özellikler</a>
+    <a href="koruma.html">Koruma</a>
+    <a href="yapay-zeka.html" class="active" aria-current="page">Yapay Zekâ</a>
+    <a href="komutlar.html">Komutlar</a>
+    <a href="sss.html">SSS</a>
+    <a href="gizlilik.html">Gizlilik</a>
+  </div>
+  <div class="nav-actions">
+    <a class="nav-discord" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="top" class="page-yapay-zeka">
+<section class="ai-section section-space">
+  <div class="section-wrap ai-wrap">
+    <div class="ai-copy reveal"><span class="eyebrow">MORVETH INTELLIGENCE</span><h2>Tek bir karaktere<br><em>mahkûm değilsin.</em></h2><p>Morveth AI'ın tarzını topluluğuna göre seç: samimi, profesyonel, esprili, sakin, kısa, gamer, öğretmen veya tamamen özel. Groq üzerinden farklı model seçenekleri kullanılır.</p><div class="persona-list"><span>Kafa Dengi</span><span>Resmi &amp; Profesyonel</span><span>Komedyen</span><span>Bilge &amp; Sakin</span><span>Hızlı &amp; Öz</span><span>Gamer</span><span>Öğretmen</span><span>Özel Karakter</span></div><div class="ai-command-list"><code>mv!sor</code><code>mv!ozet</code><code>mv!cevir</code><code>mv!duzelt</code><code>mv!fikir</code><code>mv!hikaye</code></div></div>
+    <div class="ai-card reveal"><div class="ai-card-top"><span class="ai-orb">✳</span><div><small>AI PERSONALITY</small><b>Özel karakter</b></div><span class="ai-live">CONFIGURABLE</span></div><div class="ai-message ai-user">Bu sunucu için yeni bir karşılama metni öner.</div><div class="ai-message ai-response"><span>Morveth AI</span>Yeni gelenleri karşılayan, sunucunun enerjisini yansıtan kısa ve özgün bir metin hazırlayabilirim. İstersen üslubumu da sunucunun tarzına göre ayarlayabiliriz.</div><div class="ai-card-bottom"><span>GROQ POWERED</span><span>SERVER-SPECIFIC PERSONA</span></div></div>
+  </div>
+</section>
+<nav class="pager section-wrap" aria-label="Sayfalar arası"><a href="koruma.html"><small>← ÖNCEKİ</small><b>Koruma</b></a><a href="komutlar.html"><small>SONRAKİ →</small><b>Komutlar</b></a></nav>
+</main>
+
+<footer class="footer section-wrap"><div class="footer-main"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a><p>Sunucu yönetimi için tasarlanmış<br>çok yönlü Discord botu.</p></div><div class="footer-links"><div><b>Keşfet</b><a href="ozellikler.html">Özellikler</a><a href="koruma.html">Koruma</a><a href="komutlar.html">Komutlar</a></div><div><b>Yardım</b><a href="sss.html">SSS</a><a href="gizlilik.html">Gizlilik politikası</a><a href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu ↗</a></div></div><div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><span>BU TOPLULUK İÇİN, BU TOPLULUKLA.</span></div></footer>
+
+<script src="site.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>

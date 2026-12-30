@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Morveth; gelişmiş Discord sunucu koruması, moderasyon, yapay zekâ, destek, özel ses odaları ve topluluk araçlarını tek merkezde birleştirir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morveth — Sunucunun kontrol merkezi">
+<meta property="og:description" content="173 komut ve alt komut. Güvenlik, yönetim, AI ve topluluk sistemleri tek botta.">
+<title>Koruma — Morveth</title>
+<link rel="icon" type="image/svg+xml" href="morveth-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav-shell" aria-label="Ana gezinme">
+  <a class="brand" href="index.html" aria-label="Morveth ana sayfa"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="ozellikler.html">Özellikler</a>
+    <a href="koruma.html" class="active" aria-current="page">Koruma</a>
+    <a href="yapay-zeka.html">Yapay Zekâ</a>
+    <a href="komutlar.html">Komutlar</a>
+    <a href="sss.html">SSS</a>
+    <a href="gizlilik.html">Gizlilik</a>
+  </div>
+  <div class="nav-actions">
+    <a class="nav-discord" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="top" class="page-koruma">
+<section id="koruma" class="security-section section-space">
+  <div class="section-wrap">
+    <div class="section-heading reveal"><div><span class="eyebrow eyebrow-muted">GÜVENLİK MERKEZİ</span><h2>Tehditleri fark et.<br><em>Kontrolü kaybetme.</em></h2></div><p>Koruma listesi bot kodunda tanımlı 18 modülden oluşur. Modüller sunucu ayarlarından ayrı ayrı açılıp kapatılabilir; aktiflik durumu sunucu yapılandırmasına bağlıdır.</p></div>
+    <div class="security-layout">
+      <div class="security-console reveal"><div class="security-console-head"><span>PROTECTION MATRIX</span><span class="matrix-count">18 / MODULES</span></div><div class="security-grid" id="securityGrid"></div><div class="security-console-foot"><span>PER-SERVER CONFIGURATION</span><span>mv!ayarlar</span></div></div>
+      <div class="security-copy reveal"><div class="number-outline">18</div><h3>Tek bir filtre değil.<br>Birden çok savunma hattı.</h3><p>Mesaj içeriği denetiminden audit-log temelli olay kontrollerine kadar farklı türde korumalar birlikte çalışır. Whitelist ile güvenilen kullanıcı, rol ve kanallar istisna kapsamına alınabilir.</p><ul class="check-list"><li>Sunucuya özel eşik ve istisnalar</li><li>Güvenlik olayları için ayrı log akışı</li><li>Güvenlik puanı ve iyileştirme önerileri</li><li>Acil durumda toplu kanal kilitleme</li></ul><a href="komutlar.html" class="text-link">İlgili yönetim komutlarını bul <span>↗</span></a></div>
+    </div>
+  </div>
+</section>
+<section class="logs-section section-wrap section-space">
+  <div class="section-heading reveal"><div><span class="eyebrow eyebrow-muted">ŞEFFAF YÖNETİM</span><h2>Önemli hareketler<br><em>kayıt altında.</em></h2></div><p>Olayları tek kanala yığmak zorunda değilsin. Morveth, log türlerini ayırmana ve her biri için ayrı kanal belirlemene olanak tanır.</p></div>
+  <div class="logs-grid reveal">
+    <div class="log-chip"><span>01</span> Ban kayıtları</div><div class="log-chip"><span>02</span> Mute kayıtları</div><div class="log-chip"><span>03</span> Ceza geçmişi</div><div class="log-chip"><span>04</span> Üye girişleri</div><div class="log-chip"><span>05</span> Davet hareketleri</div><div class="log-chip"><span>06</span> Rol değişiklikleri</div><div class="log-chip"><span>07</span> İsim değişiklikleri</div><div class="log-chip"><span>08</span> Ses hareketleri</div><div class="log-chip"><span>09</span> Mesaj olayları</div><div class="log-chip"><span>10</span> Kanal hareketleri</div><div class="log-chip"><span>11</span> Güvenlik olayları</div><div class="log-chip"><span>12</span> Gizli loglar</div>
+  </div>
+</section>
+<nav class="pager section-wrap" aria-label="Sayfalar arası"><a href="ozellikler.html"><small>← ÖNCEKİ</small><b>Özellikler</b></a><a href="yapay-zeka.html"><small>SONRAKİ →</small><b>Yapay Zekâ</b></a></nav>
+</main>
+
+<footer class="footer section-wrap"><div class="footer-main"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a><p>Sunucu yönetimi için tasarlanmış<br>çok yönlü Discord botu.</p></div><div class="footer-links"><div><b>Keşfet</b><a href="ozellikler.html">Özellikler</a><a href="koruma.html">Koruma</a><a href="komutlar.html">Komutlar</a></div><div><b>Yardım</b><a href="sss.html">SSS</a><a href="gizlilik.html">Gizlilik politikası</a><a href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu ↗</a></div></div><div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><span>BU TOPLULUK İÇİN, BU TOPLULUKLA.</span></div></footer>
+
+<script src="site.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Morveth; gelişmiş Discord sunucu koruması, moderasyon, yapay zekâ, destek, özel ses odaları ve topluluk araçlarını tek merkezde birleştirir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morveth — Sunucunun kontrol merkezi">
+<meta property="og:description" content="173 komut ve alt komut. Güvenlik, yönetim, AI ve topluluk sistemleri tek botta.">
+<title>Özellikler — Morveth</title>
+<link rel="icon" type="image/svg+xml" href="morveth-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav-shell" aria-label="Ana gezinme">
+  <a class="brand" href="index.html" aria-label="Morveth ana sayfa"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="ozellikler.html" class="active" aria-current="page">Özellikler</a>
+    <a href="koruma.html">Koruma</a>
+    <a href="yapay-zeka.html">Yapay Zekâ</a>
+    <a href="komutlar.html">Komutlar</a>
+    <a href="sss.html">SSS</a>
+    <a href="gizlilik.html">Gizlilik</a>
+  </div>
+  <div class="nav-actions">
+    <a class="nav-discord" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="top" class="page-ozellikler">
+<section id="ozellikler" class="section-wrap section-space">
+  <div class="section-heading reveal"><div><span class="eyebrow eyebrow-muted">MORVETH EKOSİSTEMİ</span><h2>Her ihtiyaca ayrı bir modül.<br><em>Hepsine tek bir çözüm.</em></h2></div><p>Morveth, yalnızca komut çalıştıran bir bot olarak değil; sunucunun günlük işleyişini düzenleyen bütünleşik bir yardımcı olarak tasarlandı.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card feature-large reveal"><div class="feature-card-top"><span class="feature-index">01 / SECURITY</span><span class="feature-glyph">⛨</span></div><h3>Koruma, her katmanda.</h3><p>Link, davet, spam, raid, nuke, izinsiz bot ve webhook hareketlerine karşı 18 farklı koruma modülü. Eşikler ve istisnalar sunucuya göre yönetilebilir.</p><div class="feature-tags"><span>Anti-Raid</span><span>Anti-Nuke</span><span>Phishing filtresi</span><span>Dosya denetimi</span></div><a href="koruma.html" class="text-link">Koruma katmanlarını incele <span>↗</span></a></article>
+    <article class="feature-card reveal"><div class="feature-card-top"><span class="feature-index">02 / MODERATION</span><span class="feature-glyph">⌁</span></div><h3>Güçlü moderasyon.</h3><p>Ban, süreli ban, mute, uyarı, sicil, mesaj temizleme ve ses moderasyonu gibi işlemler tek yerde.</p><div class="feature-mini-code">mv!warn&nbsp; @üye&nbsp; sebep</div></article>
+    <article class="feature-card reveal"><div class="feature-card-top"><span class="feature-index">03 / ARTIFICIAL INTELLIGENCE</span><span class="feature-glyph">✳</span></div><h3>Sunucuna göre şekillenen AI.</h3><p>Groq destekli AI araçları; soru-cevap, özet, çeviri, yazım düzeltme, fikir ve hikâye üretimi. Kişiliğini ve model tercihini yapılandır.</p><div class="feature-tags"><span>8 davranış stili</span><span>Özel prompt</span><span>AI destek asistanı</span></div></article>
+    <article class="feature-card reveal"><div class="feature-card-top"><span class="feature-index">04 / SUPPORT</span><span class="feature-glyph">▤</span></div><h3>Destek talepleri, düzenli.</h3><p>Kategorili ticket paneli, talebe üye ekleme/çıkarma, kanal adını değiştirme ve konuşma dökümünü loga aktarma.</p></article>
+    <article class="feature-card reveal"><div class="feature-card-top"><span class="feature-index">05 / VOICE</span><span class="feature-glyph">◖</span></div><h3>Kişisel ses alanları.</h3><p>Özel oda sistemiyle kullanıcılar kendilerine ait ses odaları oluşturabilir; oda yönetimi, erişim ve kullanıcı kontrollerini kullanabilir.</p></article>
+    <article class="feature-card reveal"><div class="feature-card-top"><span class="feature-index">06 / COMMUNITY</span><span class="feature-glyph">⌂</span></div><h3>Üyeler için daha canlı bir alan.</h3><p>Seviye ve XP, rol ödülleri, davet ve ses sıralamaları, görevler, hatırlatmalar, AFK ve öneri sistemi.</p></article>
+    <article class="feature-card reveal"><div class="feature-card-top"><span class="feature-index">07 / ECONOMY</span><span class="feature-glyph">◉</span></div><h3>MV Coin ekonomisi.</h3><p>Sanal bakiye, günlük ödül, çalışma, balıkçılık, üye transferi ve sunucuya özel market/rol ödülleri.</p></article>
+    <article class="feature-card reveal"><div class="feature-card-top"><span class="feature-index">08 / GAMES</span><span class="feature-glyph">♟</span></div><h3>Topluluk için oyun alanı.</h3><p>Elo puanlı satranç, butonlu taş-kâğıt-makas ve XOX, çekilişler, bilmeceler ve çeşitli eğlence komutları.</p></article>
+    <article class="feature-card reveal"><div class="feature-card-top"><span class="feature-index">09 / CUSTOMIZATION</span><span class="feature-glyph">◈</span></div><h3>Sunucun, senin tarzın.</h3><p>Sunucuya özel prefix, embed rengi, isim görünümü, footer metni, AI kişiliği, log kanalları ve modül ayarları.</p></article>
+  </div>
+</section>
+<section class="workflow-section section-wrap section-space">
+  <div class="section-heading reveal"><div><span class="eyebrow eyebrow-muted">YÖNETİM DENEYİMİ</span><h2>Komutlardan fazlası.<br><em>İnteraktif kontrol.</em></h2></div><p>Morveth'in kalbinde, sunucu sahibinin ve yetkililerin sık kullandığı ayarları bir araya getiren etkileşimli menü bulunur.</p></div>
+  <div class="workflow-grid">
+    <div class="workflow-main reveal"><div class="workflow-label">01 — TEK KOMUTLA AÇ</div><div class="workflow-terminal"><span>›</span> mv!menu</div><h3>Kontrol merkezi açılır.</h3><p>Menü; güvenlik, özelleştirme, AI, modüller, sistemler, loglar ve topluluk araçları gibi bölümlere ayrılır.</p></div>
+    <div class="workflow-side reveal"><div class="workflow-label">02 — SUNUCUNA GÖRE AYARLA</div><div class="setting-row"><span class="setting-icon">◈</span><div><b>Görünüm &amp; markalama</b><small>Prefix · renk · isim · footer</small></div><span class="setting-arrow">↗</span></div><div class="setting-row"><span class="setting-icon">⛨</span><div><b>Koruma modülleri</b><small>Filtreler · whitelist · eşikler</small></div><span class="setting-arrow">↗</span></div><div class="setting-row"><span class="setting-icon">✳</span><div><b>AI davranışı</b><small>Karakter · model · özel talimat</small></div><span class="setting-arrow">↗</span></div><div class="setting-row"><span class="setting-icon">▤</span><div><b>Topluluk sistemleri</b><small>Ticket · kayıt · odalar · XP</small></div><span class="setting-arrow">↗</span></div></div>
+  </div>
+  <div class="workflow-note reveal"><span class="note-icon">↳</span><p><b>Çok sunuculu yapı:</b> Prefix, güvenlik tercihleri, modüller ve görünüm ayarları her sunucu için ayrı saklanır. Bir sunucudaki yapılandırma diğer sunucunun ayarlarını değiştirmez.</p></div>
+</section>
+<nav class="pager section-wrap" aria-label="Sayfalar arası"><a href="index.html"><small>← ÖNCEKİ</small><b>Ana Sayfa</b></a><a href="koruma.html"><small>SONRAKİ →</small><b>Koruma</b></a></nav>
+</main>
+
+<footer class="footer section-wrap"><div class="footer-main"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a><p>Sunucu yönetimi için tasarlanmış<br>çok yönlü Discord botu.</p></div><div class="footer-links"><div><b>Keşfet</b><a href="ozellikler.html">Özellikler</a><a href="koruma.html">Koruma</a><a href="komutlar.html">Komutlar</a></div><div><b>Yardım</b><a href="sss.html">SSS</a><a href="gizlilik.html">Gizlilik politikası</a><a href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu ↗</a></div></div><div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><span>BU TOPLULUK İÇİN, BU TOPLULUKLA.</span></div></footer>
+
+<script src="site.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>

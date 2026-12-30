@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Morveth; gelişmiş Discord sunucu koruması, moderasyon, yapay zekâ, destek, özel ses odaları ve topluluk araçlarını tek merkezde birleştirir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morveth — Sunucunun kontrol merkezi">
+<meta property="og:description" content="173 komut ve alt komut. Güvenlik, yönetim, AI ve topluluk sistemleri tek botta.">
+<title>Morveth — Sunucunun Kontrol Merkezi</title>
+<link rel="icon" type="image/svg+xml" href="morveth-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav-shell" aria-label="Ana gezinme">
+  <a class="brand" href="index.html" aria-label="Morveth ana sayfa"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="active" aria-current="page">Ana Sayfa</a>
+    <a href="ozellikler.html">Özellikler</a>
+    <a href="koruma.html">Koruma</a>
+    <a href="yapay-zeka.html">Yapay Zekâ</a>
+    <a href="komutlar.html">Komutlar</a>
+    <a href="sss.html">SSS</a>
+    <a href="gizlilik.html">Gizlilik</a>
+  </div>
+  <div class="nav-actions">
+    <a class="nav-discord" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="top" class="page-index">
+<section class="hero section-wrap">
+  <div class="hero-copy reveal">
+    <div class="eyebrow"><span class="eyebrow-pulse"></span> DISCORD SUNUCULARI İÇİN ÇOK YÖNLÜ BOT</div>
+    <h1>Sunucunun tüm gücü.<br><em>Tek bir merkezde.</em></h1>
+    <p class="hero-lead">Morveth; güvenliği, yönetimi, yapay zekâyı ve topluluk deneyimini tek bir sistemde buluşturur. Ayrı ayrı botlarla uğraşmadan, sunucunun kontrolünü eline al.</p>
+    <div class="hero-ctas">
+      <a class="button button-primary" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek topluluğuna katıl <span>↗</span></a>
+      <a class="button button-secondary" href="komutlar.html">Komut kütüphanesi <span>→</span></a>
+    </div>
+    <div class="hero-proof"><span class="proof-line"></span><span>Güvenlikten topluluğa, her şey aynı kontrol panelinde.</span></div>
+  </div>
+  <div class="hero-visual reveal" aria-label="Morveth kontrol paneli önizlemesi">
+    <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+    <div class="console-card">
+      <div class="console-top"><div class="window-dots"><i></i><i></i><i></i></div><span>MORVETH / CONTROL</span><span class="console-version">SYSTEM PREVIEW</span></div>
+      <div class="console-title"><div><small>CONTROL CENTER</small><h2>Sunucu kontrolü</h2></div><div class="console-icon">M</div></div>
+      <div class="console-health"><div class="health-mark"><span>◈</span></div><div><b>Güvenlik modülleri</b><small>Yapılandırılabilir koruma katmanları</small></div><span class="health-tag">18 MODÜL</span></div>
+      <div class="console-modules"><div class="module-row"><span class="module-icon">⌁</span><div><b>Link &amp; spam filtresi</b><small>Mesaj denetimi</small></div><span class="module-state">MODÜL</span></div><div class="module-row"><span class="module-icon">⛨</span><div><b>Anti-raid / Anti-nuke</b><small>Olay ve yetki takibi</small></div><span class="module-state">MODÜL</span></div><div class="module-row"><span class="module-icon">◎</span><div><b>Log merkezi</b><small>12 ayrı log kategorisi</small></div><span class="module-state">LOG</span></div></div>
+      <div class="console-command"><span class="terminal-prompt">›</span><code>mv!menu</code><span>interaktif kontrol menüsü</span></div>
+      <div class="console-foot"><span><i></i> ÇOK SUNUCULU YAPILANDIRMA</span><span>01 / 04</span></div>
+    </div>
+    <div class="float-card float-card-top"><span class="float-symbol">✳</span><div><b>AI Assistant</b><small>8 kişilik seçeneği</small></div></div>
+    <div class="float-card float-card-bottom"><span class="float-symbol">⌘</span><div><b>Komut kütüphanesi</b><small>173 komut girdisi</small></div></div>
+  </div>
+  <div class="hero-bottom reveal"><span>BU TEK BİR BOT DEĞİL, BİR KONTROL SİSTEMİ.</span><span>AŞAĞIDAN BİR SAYFA SEÇ&nbsp; ↓</span></div>
+</section>
+<section class="metrics section-wrap reveal" aria-label="Morveth özellik sayıları">
+  <div class="metric"><strong data-count="173">173</strong><span>komut girdisi</span></div>
+  <div class="metric"><strong data-count="18">18</strong><span>koruma modülü</span></div>
+  <div class="metric"><strong data-count="12">12</strong><span>log kategorisi</span></div>
+  <div class="metric"><strong data-count="8">8</strong><span>AI davranış stili</span></div>
+</section>
+<section class="section-wrap section-space explore"><div class="section-heading reveal"><div><span class="eyebrow eyebrow-muted">KEŞFET</span><h2>Nereden başlamak<br><em>istersin?</em></h2></div></div><div class="feature-grid"><a class="feature-card reveal" href="ozellikler.html"><div class="feature-card-top"><span class="feature-index">ÖZELLIKLER</span><span class="feature-glyph">⌁</span></div><h3>Özellikler ↗</h3><p>Güvenlik, moderasyon, destek, ses, ekonomi ve oyun modülleri.</p></a><a class="feature-card reveal" href="koruma.html"><div class="feature-card-top"><span class="feature-index">KORUMA</span><span class="feature-glyph">⛨</span></div><h3>Koruma ↗</h3><p>18 koruma modülü ve ayrı log akışları.</p></a><a class="feature-card reveal" href="yapay-zeka.html"><div class="feature-card-top"><span class="feature-index">YAPAY ZEKÂ</span><span class="feature-glyph">✳</span></div><h3>Yapay Zekâ ↗</h3><p>8 davranış stili ve AI komutları.</p></a><a class="feature-card reveal" href="komutlar.html"><div class="feature-card-top"><span class="feature-index">KOMUTLAR</span><span class="feature-glyph">⌘</span></div><h3>Komutlar ↗</h3><p>Aranabilir 173 komut girdisi.</p></a><a class="feature-card reveal" href="sss.html"><div class="feature-card-top"><span class="feature-index">SSS & PLUS</span><span class="feature-glyph">?</span></div><h3>SSS & Plus ↗</h3><p>Merak edilenler ve Morveth Plus.</p></a><a class="feature-card reveal" href="gizlilik.html"><div class="feature-card-top"><span class="feature-index">GIZLILIK</span><span class="feature-glyph">◈</span></div><h3>Gizlilik ↗</h3><p>Botun hangi bilgileri ne için işlediği.</p></a></div></section>
+<section class="final-cta section-wrap reveal">
+  <div class="final-cta-inner"><span class="eyebrow">YOUR SERVER. YOUR RULES.</span><h2>Sunucunu bir üst<br><em>seviyeye taşı.</em></h2><p>Morveth'in sistemlerini keşfet, komut kütüphanesini incele ve destek topluluğuna katıl.</p><a class="button button-primary" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusuna katıl <span>↗</span></a></div>
+</section>
+</main>
+
+<footer class="footer section-wrap"><div class="footer-main"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a><p>Sunucu yönetimi için tasarlanmış<br>çok yönlü Discord botu.</p></div><div class="footer-links"><div><b>Keşfet</b><a href="ozellikler.html">Özellikler</a><a href="koruma.html">Koruma</a><a href="komutlar.html">Komutlar</a></div><div><b>Yardım</b><a href="sss.html">SSS</a><a href="gizlilik.html">Gizlilik politikası</a><a href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu ↗</a></div></div><div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><span>BU TOPLULUK İÇİN, BU TOPLULUKLA.</span></div></footer>
+
+<script src="commands.js"></script>
+<script src="site.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>

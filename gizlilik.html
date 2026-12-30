@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Morveth; gelişmiş Discord sunucu koruması, moderasyon, yapay zekâ, destek, özel ses odaları ve topluluk araçlarını tek merkezde birleştirir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morveth — Sunucunun kontrol merkezi">
+<meta property="og:description" content="173 komut ve alt komut. Güvenlik, yönetim, AI ve topluluk sistemleri tek botta.">
+<title>Gizlilik Politikası — Morveth</title>
+<link rel="icon" type="image/svg+xml" href="morveth-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<nav class="nav-shell" aria-label="Ana gezinme">
+  <a class="brand" href="index.html" aria-label="Morveth ana sayfa"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="ozellikler.html">Özellikler</a>
+    <a href="koruma.html">Koruma</a>
+    <a href="yapay-zeka.html">Yapay Zekâ</a>
+    <a href="komutlar.html">Komutlar</a>
+    <a href="sss.html">SSS</a>
+    <a href="gizlilik.html" class="active" aria-current="page">Gizlilik</a>
+  </div>
+  <div class="nav-actions">
+    <a class="nav-discord" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="top" class="page-gizlilik">
+<section class="doc section-wrap section-space"><header class="doc-title reveal"><span class="eyebrow">YASAL</span><h1>Gizlilik Politikası</h1><p class="muted">Son güncelleme: 27 Aralık 2026</p></header><article class="doc-card reveal"><h2>1. Kimiz ve bu metin neyi kapsar</h2><p>Bu politika, Morveth Discord botunun ve bu web sitesinin hangi bilgileri, ne için işlediğini anlatır. Botu kullanan bir sunucunun yöneticileri, o sunucudaki log kanallarını ve ayarları yönetir.</p></article><article class="doc-card reveal"><h2>2. Botun işlediği bilgiler</h2><ul>
+<li><b>Discord kimlik bilgileri:</b> kullanıcı ID'si, kullanıcı adı, takma ad, profil fotoğrafı, roller, katılım ve hesap açılış tarihi, sunucu etiketi ve çevrim içi durumu.</li>
+<li><b>Mesaj içerikleri:</b> küfür, link ve spam denetimi ile komutlar için okunur.</li>
+<li><b>Moderasyon kayıtları:</b> uyarı, susturma, yasaklama geçmişi, sebepleri ve işlemi yapan yetkili.</li>
+<li><b>Topluluk verileri:</b> seviye puanı, ses süresi, satranç puanı, davet sayısı, görevler, hatırlatmalar, AFK notu ve özel oda sahipliği.</li>
+<li><b>Kayıt formu:</b> yazdığın ad ve yaş. Takma adın “Ad | Yaş” olarak ayarlanır, yani sunucudakiler bunu görür.</li>
+<li><b>Destek ve AI:</b> destek talebine yazdıkların, eklediğin kanıtlar ve yapay zekaya sorduğun sorular.</li>
+</ul></article><article class="doc-card reveal"><h2>3. Ne için kullanılır</h2><p>Yalnızca botun özelliklerini çalıştırmak, sunucuyu kötüye kullanıma karşı korumak, destek vermek ve yetkililerin işlemleri denetleyebilmesi için. Bilgileri satmayız ve reklam için kullanmayız.</p></article><article class="doc-card reveal"><h2>4. Nerede tutulur, kim görür</h2><ul>
+<li>Ayarlar ve sayaçlar botun çalıştığı bilgisayardaki bir veri dosyasında tutulur.</li>
+<li>Giriş-çıkış, ban, susturma, rol, takma ad ve ses gibi loglar sunucuda <b>herkese açık</b> olabilir.</li>
+<li>Silinen veya düzenlenen mesajların içeriği, destek dökümleri ve kayıt bilgileri yalnızca yetkililerin gördüğü log kanalına gider.</li>
+<li>AI'a sorduğun soru ve cevabı, sunucu sahibinin gördüğü bir log kanalına kaydedilir.</li>
+<li>Bot ses kanallarındaki konuşmaları kaydetmez.</li>
+</ul></article><article class="doc-card reveal"><h2>5. Üçüncü taraflar</h2><p>Bot Discord üzerinde çalışır; Discord'un kendi gizlilik politikası da geçerlidir. Yapay zeka özellikleri açıkken sorduğun soru, destek talebindeki mesajların veya AI sohbet kanalındaki son mesajlar (görünen adlarla birlikte) cevap üretilmesi için <a href='https://groq.com/privacy-policy/' target='_blank' rel='noopener'>Groq</a> hizmetine gönderilir. Bu alanlara parola, kimlik numarası gibi hassas bilgiler yazma.</p></article><article class="doc-card reveal"><h2>6. Saklama süresi</h2><p>Veriler şu an otomatik olarak silinmez; sen ya da yetkililer silinmesini isteyene veya kanal silinene kadar kalabilir.</p></article><article class="doc-card reveal"><h2>7. Hakların</h2><p>6698 sayılı KVKK'nın 11. maddesi kapsamında verilerin hakkında bilgi isteyebilir, düzeltilmesini veya silinmesini talep edebilirsin. Güvenlik için gerekli moderasyon kayıtları, geçerli bir sebep olduğu sürece saklanabilir.</p></article><article class="doc-card reveal"><h2>8. Yaş sınırı</h2><p>Discord 13 yaş ve üzeri içindir. Kayıt sistemi 13 yaşından küçük olduğunu belirtenleri kaydetmez.</p></article><article class="doc-card reveal"><h2>9. Bu web sitesi</h2><p>Sitede hesap, form, reklam veya kendi çerezimiz yoktur. Yazı tipi Google Fonts'tan yüklenir; bu sırada IP adresin Google'a iletilir. Siteyi barındıran hizmet de standart erişim kayıtları tutabilir.</p></article><article class="doc-card reveal"><h2>10. Değişiklikler ve iletişim</h2><p>Politika değişirse bu sayfadaki tarih güncellenir. Talep ve soruların için <a href='https://discord.gg/UtMTwwHa5g' target='_blank' rel='noopener'>destek sunucumuza</a> katılıp destek talebi aç.</p></article></section>
+
+<nav class="pager section-wrap" aria-label="Sayfalar arası"><a href="sss.html"><small>← ÖNCEKİ</small><b>SSS</b></a><a href="index.html"><small>SONRAKİ →</small><b>Ana Sayfa</b></a></nav>
+</main>
+
+<footer class="footer section-wrap"><div class="footer-main"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a><p>Sunucu yönetimi için tasarlanmış<br>çok yönlü Discord botu.</p></div><div class="footer-links"><div><b>Keşfet</b><a href="ozellikler.html">Özellikler</a><a href="koruma.html">Koruma</a><a href="komutlar.html">Komutlar</a></div><div><b>Yardım</b><a href="sss.html">SSS</a><a href="gizlilik.html">Gizlilik politikası</a><a href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu ↗</a></div></div><div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><span>BU TOPLULUK İÇİN, BU TOPLULUKLA.</span></div></footer>
+
+<script src="site.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>
