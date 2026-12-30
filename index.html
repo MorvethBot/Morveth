@@ -36,9 +36,10 @@
     <a href="gizlilik.html">Gizlilik</a>
   </div>
   <div class="nav-actions">
-    <a class="nav-discord" href="dashboard.html">Dashboard <span>↗</span></a>
-    <a class="nav-discord" href="dashboard.html#botu-ekle">Botu Ekle <span>↗</span></a>
+    <a class="nav-discord site-auth-login" id="siteAuthLogin" href="dashboard.html?login=1">Discord ile Giriş <span>↗</span></a>
+    <a class="nav-discord site-add-bot-link" href="https://discord.com/oauth2/authorize?client_id=1587556059688472636&amp;permissions=8&amp;integration_type=0&amp;scope=bot+applications.commands" target="_blank" rel="noopener">Botu Ekle <span>↗</span></a>
     <a class="nav-discord" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusu <span>↗</span></a>
+    <a class="site-auth-profile" id="siteAuthProfile" href="dashboard.html" hidden aria-label="Discord hesabın — Dashboard"><img id="siteAuthAvatar" alt="" width="26" height="26"><span id="siteAuthName">Discord kullanıcısı</span><i>↗</i></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
@@ -87,5 +88,7 @@
 <script src="commands.js"></script>
 <script src="site.js"></script>
 <script src="effects.js"></script>
+<script src="dashboard-config.js"></script>
+<script src="site-auth.js"></script>
 </body>
 </html>
