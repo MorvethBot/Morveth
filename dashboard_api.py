@@ -41,7 +41,6 @@ async def _cors(request: web.Request, handler):
         else:
             response = await handler(request)
     except web.HTTPException as exc:
-        # Keep the HTTP status while allowing the approved frontend to read the error.
         response = exc
 
     if origin == allowed_origin:
@@ -78,12 +77,15 @@ def _bearer(request: web.Request) -> str:
 
 
 async def health(request: web.Request):
-    return web.json_response({"ok": True, "service": "morveth-dashboard-api"})
+    bot = request.app.get("bot")
+    return web.json_response({
+        "ok": True,
+        "service": "morveth-dashboard-api",
+        "bot_ready": bool(bot and bot.is_ready()),
+    })
 
 
 async def oauth_exchange(request: web.Request):
-    # The browser checks OAuth state; this endpoint additionally restricts the exact
-    # configured redirect URI and accepts requests only from the GitHub Pages origin.
     _required_env("DISCORD_CLIENT_ID")
     if request.headers.get("Origin") != request.app["allowed_origin"]:
         raise web.HTTPForbidden(text="Origin not allowed.")
@@ -141,8 +143,6 @@ async def session_info(request: web.Request):
         user = await _discord_json(session, f"{DISCORD_API}/users/@me", token)
         user_guilds = await _discord_json(session, f"{DISCORD_API}/users/@me/guilds", token)
 
-    # Only return guilds where the user can manage the server AND the bot is present.
-    # Discord permission bits: ADMINISTRATOR=1<<3, MANAGE_GUILD=1<<5.
     required_bits = (1 << 3) | (1 << 5)
     bot_guild_ids = {str(guild.id) for guild in bot.guilds}
     available = []

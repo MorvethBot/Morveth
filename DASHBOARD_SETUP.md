@@ -1,96 +1,108 @@
-# Morveth Dashboard — kurulum notları
+# Morveth Dashboard — yayınlama ve kurulum
 
-## Yayınlanan sayfa
+## Genel yapı
 
-Dashboard arayüzü GitHub Pages üzerinde şu adreste açılır:
+- Web sitesi ve dashboard arayüzü GitHub Pages üzerinde yayınlanır.
+- Dashboard API, Discord botuyla aynı Python sürecinde çalışır.
+- Tarayıcıya bot tokeni, Discord client secret veya veritabanı bağlantı bilgisi gönderilmez.
+- API adresi, botun barındırıldığı sağlayıcının verdiği gerçek ve herkese açık HTTPS adresi olmalıdır.
+
+Yayınlanan arayüz:
+- Ana site: https://morvethbot.github.io/Morveth/
+- Dashboard: https://morvethbot.github.io/Morveth/dashboard.html
+- Sunucu paneli: https://morvethbot.github.io/Morveth/sunucu.html
+
+## Discord OAuth2 ayarları
+
+Discord Developer Portal → Morveth uygulaması → OAuth2 → Redirects bölümüne tam olarak şu URI eklenmelidir:
 
 `https://morvethbot.github.io/Morveth/dashboard.html`
 
-Mevcut ana sayfa tasarımı korunmuştur. Ana gezinme alanına Discord ile Giriş bağlantısı ve doğrulanmış hesap avatarı/ismi eklendi. Ana sayfada ayrıca Botu Ekle bağlantısı bulunur.
+İstenen kapsamlar:
+- `identify`
+- `guilds`
 
-## Gerekli Discord ayarları
+Dashboard, Authorization Code + PKCE kullanır. OAuth erişim belirteci tarayıcıda yalnızca sekme oturum belleğinde tutulur. Backend, kullanıcının yetkilerini Discord API üzerinden doğrular ve sadece Morveth botunun da kurulu olduğu, kullanıcının `MANAGE_GUILD` veya `ADMINISTRATOR` iznine sahip olduğu sunucuları döndürür.
 
-Discord Developer Portal > Morveth uygulaması:
+## Galactic Hosting üzerinde botu çalıştırma
 
-1. OAuth2 bölümünde Redirects listesine tam olarak şu adresi ekleyin:
-   `https://morvethbot.github.io/Morveth/dashboard.html`
-2. OAuth2 yetkilendirmesinde `identify` ve `guilds` kapsamları kullanılır.
-3. Bot ekleme bağlantısı aynı uygulamanın Client ID'sini kullanır.
+Galactic Hosting'in resmî kılavuzu: https://docs.galactichosting.net/guides/host-bot
 
-## Frontend yapılandırması
+Resmî ücretsiz plan açıklamasında Python/Node.js botları için 1 GB RAM ve 5 GB depolama belirtilir: https://docs.galactichosting.net/guides/free-plan
 
-`dashboard-config.js` dosyasında:
+1. Galactic Hosting panelinde çalışan eski sürümü durdur ve paneldeki dosyaları dışarıya yedekle.
+2. Proje dosyalarını ZIP olarak yükle ve panelin Files bölümünde çıkart.
+3. Başlangıç klasöründe `morveth.py`, `dashboard_api.py` ve `requirements.txt` aynı seviyede bulunmalıdır. Projenin gerektirdiği diğer Python modüllerini de koru.
+4. Startup bölümünde Python runtime ve giriş dosyası olarak `morveth.py` seç.
+5. `requirements.txt` içindeki bağımlılıkların başarıyla kurulduğunu Console bölümünden doğrula.
+6. Gizli ayarları yalnızca hosting panelinin Environment Variables alanında tanımla.
+7. Botu başlat; önce Discord'da basit bir komutla, sonra API sağlık adresiyle test et.
 
-- `DISCORD_CLIENT_ID`: `1587556059688472636` (uygulamanın public Application ID / Client ID değeri).
-- `API_BASE_URL`: HTTPS kullanan Dashboard API adresi.
-- `BOT_INVITE_URL`: Morveth botunun Discord kurulum bağlantısı.
-- `REDIRECT_URI`: GitHub Pages dashboard adresi; değiştirmeyin.
+### Önemli: Dashboard API için HTTPS gereksinimi
 
-Bu dosya herkese açık yayınlanır. İçine bot tokeni, Discord client secret veya Neon bağlantı adresi koymayın.
+Galactic Hosting'in bot yükleme ve Python kılavuzları bot sürecini çalıştırmayı açıklar; ücretsiz planda her sunucu için otomatik, herkese açık HTTPS web endpoint'i sağlandığını doğrulamaz.
 
-## Dashboard API
+Dashboard arayüzü GitHub Pages üzerinde HTTPS ile çalıştığından, tarayıcıdan API'ye erişebilmek için Galactic Hosting'in şu ikisini sağlaması gerekir:
+- Bot sürecinin dinlediği TCP portuna dışarıdan erişim veya yönlendirme.
+- Bu porta bağlı, geçerli sertifikalı herkese açık bir HTTPS URL.
 
-`dashboard_api.py` Morveth botuyla aynı Python ortamında çalışacak şekilde hazırlanmıştır. Gerekli paket `aiohttp` zaten botun requirements dosyasında bulunmalıdır.
+Bu özelliklerin sunucuda etkin olup olmadığını Galactic Hosting desteğinden doğrulayın. Sadece panelde görünen dahili port veya ham HTTP adresi `API_BASE_URL` olarak kullanılamaz. HTTPS endpoint sağlanmıyorsa dashboard API ayrı bir HTTPS barındırma noktasında çalıştırılmalıdır.
 
-Eternodes ortam değişkenleri:
+## Ortam değişkenleri
 
-- `DISCORD_CLIENT_ID`: Discord uygulamasının Client ID'si.
-- `DASHBOARD_REDIRECT_URI`: `https://morvethbot.github.io/Morveth/dashboard.html`
-- `DASHBOARD_ALLOWED_ORIGIN`: `https://morvethbot.github.io`
-- `DASHBOARD_API_PORT`: Hosting firmasının API için ayırdığı port.
-
-MorvethBot sınıfının `setup_hook` metodunda, diğer başlangıç işlemlerinin yanına:
-
-```python
-from dashboard_api import start_dashboard_api
-await start_dashboard_api(self)
-```
-
-eklenir.
-
-API dışarıya HTTPS üzerinden sunulmalıdır. Eternodes yalnızca ham HTTP portu sağlıyorsa doğrudan GitHub Pages'ten çağrılamaz; HTTPS sağlayan bir ters proxy veya ayrı API barındırma noktası gerekir. API adresi kesinleşmeden `API_BASE_URL` doldurulmaz.
-
-## Güvenlik filtresi
-
-API, Discord OAuth access token'ını Discord'da doğrular. Ardından kullanıcının `ADMINISTRATOR` veya `MANAGE_GUILD` izni olan sunucularını alır ve bunları çalışan Morveth botunun `bot.guilds` listesiyle kesiştirir. Tarayıcıya yalnızca bu kesişim döndürülür. Başka sunucuların adları veya kimlikleri döndürülmez.
-
-API şu aşamada giriş, profil ve güvenli sunucu listelemesini sağlar. Sunucu ayarlarını değiştiren endpoint'ler mevcut VERI şeması incelenmeden eklenmemiştir.
-
-
-## Bot davet izni hakkında
-
-Şu an kullanılan davet URL'sindeki `permissions=8`, Discord'da Administrator iznini ister. Bu izin sunucuda çok geniş yetkiler verir. Botun ihtiyaç duyduğu en düşük izin seti belirlenmeden bu değeri geniş kitleye açık bırakmayın; Discord Developer Portal'daki Installation ayarlarından gerekli izinleri gözden geçirin.
-
-## Şu anki yayın durumu
-
-Frontend dosyaları GitHub'a kaydedildi. Discord girişinin çalışması için `API_BASE_URL` doldurulmalı ve `dashboard_api.py` bot ile birlikte HTTPS üzerinden erişilebilir bir adreste çalıştırılmalıdır. API adresi hazır olmadan giriş düğmesi kurulum mesajı gösterir; sahte bir profil veya sunucu listesi göstermez.
-
-
-## Eternodes yayınlama notu
-
-Eternodes'un güncel plan açıklamasına göre ücretsiz sunucuda bir ana port ve HTTPS destekli bir alt alan adı bulunur. Bu API, ayrı bir ikinci bot süreci açmak yerine Morveth botuyla aynı Python sürecinde çalıştırılacak ve Eternodes'un ana portuna bağlanacaktır.
-
-1. Eternodes panelinde sunucuya ait ücretsiz HTTPS alt alan adını oluşturun/etkinleştirin.
-2. Sunucunun ana port bilgisini panelden alın. Bu portu `DASHBOARD_API_PORT` ortam değişkenine girin. Panel `PORT` ortam değişkenini kendisi sağlıyorsa ayrıca `DASHBOARD_API_PORT` gerekmez.
-3. `dashboard_api.py` dosyasını `bot.py` ile aynı klasöre yükleyin.
-4. MorvethBot sınıfının `setup_hook` metodunun en sonuna, diğer cog ve kalıcı view kayıtlarının ardından şu kodu ekleyin:
-
-```python
-from dashboard_api import start_dashboard_api
-await start_dashboard_api(self)
-```
-
-5. Eternodes Variables bölümüne şu değişkenleri ekleyin:
+Galactic Hosting panelinde, gerçek değerleri kendi Discord uygulaman ve hosting panelinden alarak tanımla:
 
 ```text
+DISCORD_TOKEN=<Discord bot tokeni>
 DISCORD_CLIENT_ID=1587556059688472636
 DASHBOARD_REDIRECT_URI=https://morvethbot.github.io/Morveth/dashboard.html
 DASHBOARD_ALLOWED_ORIGIN=https://morvethbot.github.io
-DASHBOARD_API_PORT=<Eternodes ana port numarası>
+DASHBOARD_API_PORT=<Galactic Hosting'in bu süreç için ayırdığı TCP portu>
 ```
 
-6. Alt alan adının HTTPS adresi hazır olduğunda, bu adresi `dashboard-config.js` içindeki `API_BASE_URL` alanına yazın. Örnek biçim: `https://ornek-alt-alan-adi.eternodes.fr` (bu yalnızca biçim örneğidir; gerçek adres panelin verdiği adrestir).
+Bazı hosting panelleri portu `PORT` değişkeniyle otomatik verir. Mevcut API kodu öncelikle `DASHBOARD_API_PORT`, ardından `PORT` ve `SERVER_PORT` değerlerini kullanır.
 
-API adresi tarayıcıdan erişilebilir olmadan Discord girişi etkinleşmez. Bot tokeni, Discord Client Secret veya Neon veritabanı bağlantı adresi hiçbir zaman `dashboard-config.js` dosyasına yazılmamalıdır.
+**Gizli bilgileri GitHub'a yüklemeyin.** Gerçek `DISCORD_TOKEN`, API anahtarları, veritabanı parolaları ve çalışan `.env` dosyası herkese açık depoda bulunmamalıdır.
 
-Not: Botun `setup_hook` kodu bu web deposunda bulunmadığı için Eternodes'taki gerçek `bot.py` dosyasına otomatik olarak eklenmiş değildir. Yukarıdaki küçük entegrasyon satırları bot dosyasına uygulanmalıdır.
+## Bot entegrasyonu
+
+`dashboard_api.py` botun çalışma klasöründe olmalıdır. Botun `setup_hook` metodunda API yalnızca bir kez başlatılmalıdır:
+
+```python
+from dashboard_api import start_dashboard_api
+
+await start_dashboard_api(self)
+```
+
+Bunu yeni bot dosyasına eklemeden önce mevcut `setup_hook` ve import yapısını kontrol edin; aynı çağrıyı iki kez eklemeyin.
+
+## Frontend yapılandırması
+
+`dashboard-config.js` herkese açık bir dosyadır. İçinde yalnızca:
+- Discord Application ID,
+- herkese açık API HTTPS adresi,
+- bot davet adresi,
+- OAuth redirect URI
+
+bulunabilir.
+
+`API_BASE_URL`, Galactic Hosting'in verdiği gerçek HTTPS adresi doğrulanana kadar boş bırakılmıştır. Gerçek adres hazır olduğunda bu dosyaya `https://...` biçiminde, sondaki slash olmadan yazılmalıdır.
+
+## API uçları
+
+- `GET /api/health`: API sağlık ve bot hazır olma durumu.
+- `POST /api/oauth/exchange`: Discord OAuth kodunu PKCE doğrulayıcısıyla değiştirir.
+- `GET /api/session`: Discord kullanıcısını doğrular ve yönetebildiği, Morveth'in kurulu olduğu sunucuları listeler.
+
+Mevcut API yalnızca oturum doğrulama ve güvenli sunucu listeleme sağlar. `sunucu.html` içindeki sunucu ayar kartları henüz botun `VERI` şemasına bağlı değildir. Ayar yazma uçları, yeni bot dosyasının güncel veri şeması ve yetki kontrolleri incelendikten sonra eklenmelidir.
+
+## Yayın öncesi kontrol listesi
+
+- [ ] Galactic Hosting'in public HTTPS endpoint sağladığı doğrulandı.
+- [ ] `DASHBOARD_API_PORT` hosting panelindeki gerçek portla eşleşiyor.
+- [ ] `dashboard-config.js` içindeki `API_BASE_URL` gerçek HTTPS adresini gösteriyor.
+- [ ] Discord OAuth redirect URI birebir eşleşiyor.
+- [ ] `/api/health` yanıtında `ok: true` ve bot çevrimiçiyken `bot_ready: true` görülüyor.
+- [ ] Discord girişi yalnızca doğru sunucuları listeliyor.
+- [ ] Gizli bilgiler depoya eklenmedi.
+- [ ] Sunucu verileri ve yapılandırma dosyaları yedeklendi.
