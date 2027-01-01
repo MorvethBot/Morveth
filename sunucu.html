@@ -37,7 +37,8 @@
 </nav>
 
 <main class="server-main section-wrap">
-  <div class="server-breadcrumb"><a href="dashboard.html">Dashboard</a><span>/</span><span>Sunucu kontrol paneli</span></div>
+  <div class="server-breadcrumb"><a href="dashboard.html">Dashboard</a><span>/</span><span id="serverBreadcrumbName">Sunucu kontrol paneli</span></div>
+
   <section class="server-hero">
     <div class="server-identity">
       <div class="server-large-icon" id="serverIcon">M</div>
@@ -63,30 +64,51 @@
   <div id="serverContent" hidden>
     <section class="server-summary-grid">
       <article class="server-summary-card"><span>BOT DURUMU</span><b id="botState">Kontrol ediliyor</b><small>Discord bağlantısı</small></article>
-      <article class="server-summary-card"><span>ERİŞİM</span><b>Doğrulandı</b><small>Yönetim yetkisi kontrol edildi</small></article>
-      <article class="server-summary-card"><span>SUNUCU</span><b id="serverShortId">—</b><small>Discord sunucu kimliği</small></article>
+      <article class="server-summary-card"><span>ERİŞİM</span><b>Doğrulandı</b><small>Sunucu yönetim yetkisi</small></article>
+      <article class="server-summary-card"><span>SUNUCU KİMLİĞİ</span><b id="serverShortId">—</b><small>Discord sunucu kimliği</small></article>
     </section>
 
-    <section class="server-modules-section">
-      <div class="server-section-heading">
-        <div><span class="eyebrow eyebrow-muted">KONTROL MERKEZİ</span><h2>Sunucu ayarları</h2></div>
-        <span class="server-ready-label">PANEL ALANI HAZIR</span>
-      </div>
-      <div class="server-module-grid">
-        <article class="server-module-card"><div class="module-symbol">⚙</div><div><b>Genel Ayarlar</b><p>Sunucuya özel temel Morveth yapılandırması.</p></div><span class="module-state">Bağlanacak</span></article>
-        <article class="server-module-card"><div class="module-symbol">⌁</div><div><b>Moderasyon</b><p>Moderasyon komutları ve otomatik denetim seçenekleri.</p></div><span class="module-state">Bağlanacak</span></article>
-        <article class="server-module-card"><div class="module-symbol">◈</div><div><b>Güvenlik</b><p>Davet, spam ve sunucu koruma ayarları.</p></div><span class="module-state">Bağlanacak</span></article>
-        <article class="server-module-card"><div class="module-symbol">✦</div><div><b>Karşılama</b><p>Yeni üye mesajları ve karşılama kanalı.</p></div><span class="module-state">Bağlanacak</span></article>
-        <article class="server-module-card"><div class="module-symbol">▤</div><div><b>Destek Sistemi</b><p>Ticket ve destek kanalı yapılandırması.</p></div><span class="module-state">Bağlanacak</span></article>
-        <article class="server-module-card"><div class="module-symbol">♫</div><div><b>Ses Kanalları</b><p>Özel ses odaları ve oda yönetimi.</p></div><span class="module-state">Bağlanacak</span></article>
-      </div>
-      <p class="server-build-note">Bu sayfa seçtiğin sunucuya özel olarak açıldı ve erişimin doğrulandı. Ayarları gerçekten değiştirebilmek için sıradaki aşamada bu bölümleri botun <code>VERI</code> yapılandırmasına ve güvenli API uçlarına bağlayacağız.</p>
+    <section class="server-workspace">
+      <aside class="server-sidebar" aria-label="Dashboard kategorileri">
+        <div class="sidebar-label">SUNUCU YÖNETİMİ</div>
+        <button class="server-tab active" type="button" data-tab="general"><span>◈</span> Genel</button>
+        <button class="server-tab" type="button" data-tab="security"><span>⌁</span> Güvenlik</button>
+        <button class="server-tab" type="button" data-tab="welcome"><span>✦</span> Karşılama</button>
+        <button class="server-tab" type="button" data-tab="logs"><span>▤</span> Log Kanalları</button>
+        <button class="server-tab" type="button" data-tab="roles"><span>♙</span> Roller & Kayıt</button>
+        <button class="server-tab" type="button" data-tab="support"><span>▣</span> Destek Sistemi</button>
+        <button class="server-tab" type="button" data-tab="voice"><span>♫</span> Özel Odalar</button>
+        <button class="server-tab" type="button" data-tab="ai"><span>✧</span> Yapay Zekâ</button>
+        <button class="server-tab" type="button" data-tab="modules"><span>▦</span> Modüller</button>
+        <div class="sidebar-note"><span class="health-dot"></span> Ayarlar sunucuya özeldir</div>
+      </aside>
+
+      <section class="server-editor">
+        <div class="server-editor-heading">
+          <div>
+            <span class="eyebrow eyebrow-muted" id="sectionEyebrow">GENEL AYARLAR</span>
+            <h2 id="sectionTitle">Sunucu profili</h2>
+            <p id="sectionDescription">Morveth'in bu sunucudaki görünümünü ve temel davranışını düzenle.</p>
+          </div>
+          <button class="server-refresh" id="refreshSettings" type="button" title="Ayarları yeniden yükle">↻ <span>Yenile</span></button>
+        </div>
+        <div id="settingsView" class="settings-view" aria-live="polite">
+          <div class="settings-skeleton"><i></i><i></i><i></i></div>
+        </div>
+        <div class="server-savebar" id="saveBar">
+          <span id="saveState">Değişiklik yok</span>
+          <div>
+            <button class="button server-reset" id="resetChanges" type="button" disabled>Geri al</button>
+            <button class="button button-primary" id="saveChanges" type="button" disabled>Değişiklikleri kaydet <span>↗</span></button>
+          </div>
+        </div>
+      </section>
     </section>
   </div>
 </main>
 
 <footer class="footer section-wrap dashboard-footer server-footer">
-  <div class="footer-bottom"><span>© 2026 MORVETH. TÜM HAKLARI SAKLIDIR.</span><a href="dashboard.html">Sunucu listesine dön</a></div>
+  <div class="footer-bottom"><span>© 2027 MORVETH. TÜM HAKLARI SAKLIDIR.</span><a href="dashboard.html">Sunucu listesine dön</a></div>
 </footer>
 
 <script src="site.js"></script>
