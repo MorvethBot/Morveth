@@ -94,7 +94,16 @@ bulunabilir.
 - `POST /api/oauth/exchange`: Discord OAuth kodunu PKCE doğrulayıcısıyla değiştirir.
 - `GET /api/session`: Discord kullanıcısını doğrular ve yönetebildiği, Morveth'in kurulu olduğu sunucuları listeler.
 
-Mevcut API yalnızca oturum doğrulama ve güvenli sunucu listeleme sağlar. `sunucu.html` içindeki sunucu ayar kartları henüz botun `VERI` şemasına bağlı değildir. Ayar yazma uçları, yeni bot dosyasının güncel veri şeması ve yetki kontrolleri incelendikten sonra eklenmelidir.
+Dashboard ayrıca seçilen sunucu için şu yapılandırma uçlarını kullanır:
+
+- `GET /api/guild/{guild_id}/config`: Sunucuya ait izin verilen ayarları ve kanal/rol seçeneklerini döndürür.
+- `PUT /api/guild/{guild_id}/config`: İzin verilen ayar alanlarını doğrular ve botun kendi kaydetme işleviyle saklar.
+
+Yazma uçları her istekte Discord OAuth access token'ını doğrular; kullanıcının `MANAGE_GUILD` veya `ADMINISTRATOR` iznine sahip olmasını ve Morveth'in seçilen sunucuda bulunmasını şart koşar. Kanal ve rol kimlikleri seçilen sunucunun gerçek kaynaklarıyla karşılaştırılır. İzin verilmeyen alanlar ve kaldırılmış ekonomi anahtarları reddedilir.
+
+API, botun ana Python modülünde `sunucu(guild_id)` ve `kaydet()` işlevlerini arar. Giriş noktası farklı bir modüle taşınırsa bot sınıfına `dashboard_get_guild_config(guild_id)` ve `dashboard_save_config()` adapter işlevleri eklenebilir. Bu arayüz, dağıtıma almadan önce çalıştırılan 3.1 Pro dosyasıyla doğrulanmalıdır.
+
+Bu uçlar botun yapılandırma verisini kaydeder; Discord sunucusunda doğrudan kanal/rol oluşturma veya moderasyon işlemi yapmaz. Bu işlemler için bot tarafında ayrı ve güvenli iş akışları gerekir.
 
 ## Yayın öncesi kontrol listesi
 
