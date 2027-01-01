@@ -76,6 +76,7 @@ ROOT_FIELDS = (
 )
 NESTED_FIELDS = {"koruma", "ozellik", "log"}
 REMOVED_FEATURE_KEYS = {"ekonomi", "market", "cuzdan", "banka", "bahis"}
+LOG_KEYS = ("hepsi", "ceza", "mesaj", "giris", "ses", "rol", "kanal", "guvenlik", "ban", "mute", "isim", "davet", "gizli")
 
 def _required_env(name: str) -> str:
     value = os.getenv(name, "").strip()
@@ -199,11 +200,12 @@ def _channel_id(value, guild, key):
     channel = guild.get_channel(int(value))
     if channel is None:
         raise web.HTTPBadRequest(text=f"{key}: seçilen kanal bu sunucuda bulunamadı.")
-    if key == "oda_olustur_kanal" and getattr(channel, "type", None).name not in {"voice", "stage_voice"}:
+    channel_type = getattr(getattr(channel, "type", None), "name", "")
+    if key == "oda_olustur_kanal" and channel_type not in {"voice", "stage_voice"}:
         raise web.HTTPBadRequest(text="Oda oluşturma kanalı bir ses kanalı olmalı.")
-    if key in {"destek_kategori_id"} and getattr(channel, "type", None).name != "category":
+    if key == "destek_kategori_id" and channel_type != "category":
         raise web.HTTPBadRequest(text="Destek kategorisi bir kategori olmalı.")
-    if key not in {"oda_olustur_kanal", "destek_kategori_id"} and getattr(channel, "type", None).name not in {"text", "news", "forum"}:
+    if key not in {"oda_olustur_kanal", "destek_kategori_id"} and channel_type not in {"text", "news", "forum"}:
         raise web.HTTPBadRequest(text=f"{key}: metin kanalı seçmelisin.")
     return int(value)
 
@@ -231,9 +233,8 @@ def _safe_settings(config: dict) -> dict:
             continue
         if key == "log":
             settings[key] = {
-                str(name): str(channel_id) if channel_id else None
-                for name, channel_id in value.items()
-                if isinstance(name, str) and name not in REMOVED_FEATURE_KEYS
+                name: str(value.get(name)) if value.get(name) else None
+                for name in LOG_KEYS
             }
         else:
             settings[key] = {
@@ -383,7 +384,8 @@ def _apply_updates(config: dict, incoming: dict, guild):
             current = config.get(key)
             if not isinstance(current, dict) or not isinstance(value, dict):
                 raise web.HTTPBadRequest(text=f"{key} ayar yapısı geçersiz.")
-            invalid = set(value) - set(current)
+            allowed_children = set(current) | (set(LOG_KEYS) if key == "log" else set())
+            invalid = set(value) - allowed_children
             if invalid:
                 raise web.HTTPBadRequest(text=f"{key} içinde desteklenmeyen alan: " + ", ".join(sorted(invalid)[:5]))
             for child, child_value in value.items():
@@ -477,7 +479,7 @@ async def start_dashboard_api(bot):
 
     # The bot is launched as the main Python module on the hosting panel.
     # A custom adapter can be attached to the bot if the entrypoint changes.
-    runtime = sys.modules.get("__main__")
+    runtime = inspect.getmodule(type(bot)) or sys.modules.get("__main__")
     app = web.Application(middlewares=[_cors], client_max_size=32 * 1024)
     app["allowed_origin"] = allowed_origin
     app["bot"] = bot

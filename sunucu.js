@@ -69,7 +69,8 @@
     roles:{eyebrow:'ÜYE YÖNETİMİ',title:'Roller ve doğrulama',description:'Yetkili, otomatik rol ve doğrulama sisteminin hedeflerini belirle.'},
     voice:{eyebrow:'SES SİSTEMİ',title:'Özel ses odaları',description:'Oda paneli ve oda oluşturma kanalını yapılandır.'},
     ai:{eyebrow:'MORVETH AI',title:'Asistan ayarları',description:'Sunucuya özel AI asistanının davranışını ve kanallarını düzenle.'},
-    modules:{eyebrow:'ÖZELLİK YÖNETİMİ',title:'Modüller',description:'Bu sunucuda kullanılmasını istediğin özellikleri açıp kapat.'}
+    modules:{eyebrow:'ÖZELLİK YÖNETİMİ',title:'Modüller',description:'Bu sunucuda kullanılmasını istediğin özellikleri açıp kapat.'},
+    support:{eyebrow:'DESTEK SİSTEMİ',title:'Destek merkezi',description:'Destek panelinin kanalını, kategorisini ve görünür metinlerini düzenle.'}
   };
 
   function setStatus(title, message) {
@@ -124,7 +125,15 @@
   function createInput(field){
     const id=inputId();
     let control;
-    if(field.type==='select'){
+    if(field.type==='color'){
+      control=document.createElement('input');control.className='setting-color';control.type='color';control.id=id;
+      const numeric=Number(field.value);control.value=typeof field.value==='string'&&/^#[0-9a-f]{6}$/i.test(field.value)?field.value:'#'+(Number.isFinite(numeric)?numeric:14950459).toString(16).padStart(6,'0').slice(-6);
+      control.addEventListener('input',()=>updateValue(field.path,control.value));
+      const row=document.createElement('div');row.className='setting-color-row';row.append(control);
+      const code=document.createElement('code');code.textContent=control.value.toUpperCase();row.append(code);
+      control.addEventListener('input',()=>{code.textContent=control.value.toUpperCase();});
+      return fieldWrap(field.label,row,field.help,field.full);
+    }else if(field.type==='select'){
       control=document.createElement('select');control.className='setting-select';control.id=id;
       for(const option of field.options||[]){
         const item=document.createElement('option');item.value=option.value;item.textContent=option.label;control.append(item);
@@ -203,7 +212,7 @@
       let g=group('Temel görünüm','Bu ayarlar yalnızca seçili sunucuyu etkiler.');
       addFields(g.grid,[
         sectionField('prefix',labels.prefix,'text',{maxLength:5,help:'Örnek: mv!'}),
-        sectionField('renk',labels.renk,'text',{maxLength:7,help:'Hex renk kodu, örneğin #E3263B.'}),
+        sectionField('renk',labels.renk,'color',{help:'Morveth embed ve kartlarında kullanılacak vurgu rengi.'}),
         sectionField('isim_stili',labels.isim_stili,'select',{options:[{value:'suslu',label:'Süslü'},{value:'normal',label:'Normal'},{value:'ozel',label:'Özel'}]}),
         sectionField('sunucu_etiket',labels.sunucu_etiket,'text',{maxLength:40}),
         sectionField('footer_ek',labels.footer_ek,'text',{maxLength:100}),
@@ -243,7 +252,10 @@
         sectionField('sayac_kanal',labels.sayac_kanal,'channel',{channelTypes:['text','news']}),
         sectionField('sayac_hedef',labels.sayac_hedef,'number',{min:0,max:10000000}),
         sectionField('kurallar_kanal',labels.kurallar_kanal,'channel',{channelTypes:['text','news']}),
-        sectionField('kurallar_baslik',labels.kurallar_baslik,'text',{maxLength:100})
+        sectionField('kurallar_baslik',labels.kurallar_baslik,'text',{maxLength:100}),
+        sectionField('oneri_kanal','Öneri kanalı','channel',{channelTypes:['text','news']}),
+        sectionField('partner_kanal','Partnerlik kanalı','channel',{channelTypes:['text','news']}),
+        sectionField('partner_mesaj','Partnerlik mesajı','textarea',{maxLength:1500,full:true})
       ]);view.append(g.wrapper);
     }else if(tab==='logs'){
       const g=group('Log hedefleri','Bir kanal seç. Boş seçim ilgili log türünü özel olarak kapatır.');
@@ -264,6 +276,18 @@
       addFields(g.grid,[
         sectionField('kayit_kanal',labels.kayit_kanal,'channel',{channelTypes:['text']}),
         sectionField('kayit_rol',labels.kayit_rol,'role')
+      ]);view.append(g.wrapper);
+    }else if(tab==='support'){
+      let g=group('Destek kanalları','Ticket panelinin gönderileceği kanal ve ticketların açılacağı kategori.');
+      addFields(g.grid,[
+        sectionField('destek_panel_kanal',labels.destek_panel_kanal,'channel',{channelTypes:['text']}),
+        sectionField('destek_kategori_id',labels.destek_kategori_id,'channel',{channelTypes:['category']})
+      ]);view.append(g.wrapper);
+      g=group('Panel görünümü','Üyelerin göreceği destek paneli başlık ve açıklaması.');
+      addFields(g.grid,[
+        sectionField('destek_baslik',labels.destek_baslik,'text',{maxLength:100}),
+        sectionField('destek_aciklama',labels.destek_aciklama,'textarea',{maxLength:1000,full:true}),
+        sectionField('destek_logo_url',labels.destek_logo_url,'text',{maxLength:500,full:true})
       ]);view.append(g.wrapper);
     }else if(tab==='voice'){
       const g=group('Özel oda kanalları','Oda paneli metin kanalında, oda oluşturma noktası ses kanalında bulunmalıdır.');
