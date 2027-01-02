@@ -94,3 +94,10 @@ DASHBOARD_API_PORT=<Eternodes ana port numarası>
 API adresi tarayıcıdan erişilebilir olmadan Discord girişi etkinleşmez. Bot tokeni, Discord Client Secret veya Neon veritabanı bağlantı adresi hiçbir zaman `dashboard-config.js` dosyasına yazılmamalıdır.
 
 Not: Botun `setup_hook` kodu bu web deposunda bulunmadığı için Eternodes'taki gerçek `bot.py` dosyasına otomatik olarak eklenmiş değildir. Yukarıdaki küçük entegrasyon satırları bot dosyasına uygulanmalıdır.
+
+
+## Public Live Status endpoint
+
+The homepage status panel reads `GET /api/status`. The endpoint reports only whether the bot is ready, Discord Gateway latency, connected guild count, and process uptime. It does not expose a bot token, guild identifiers, member lists, or private data.
+
+When publishing a new `dashboard_api.py`, copy the updated file to the same Python environment as the running bot and restart it. The endpoint is served by the same API host configured in `dashboard-config.js` and uses the existing GitHub Pages CORS origin. Until that backend update is deployed, the website intentionally shows “Veri alınamıyor” instead of inventing live values.
