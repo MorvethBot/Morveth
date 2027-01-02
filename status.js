@@ -18,7 +18,7 @@
   let timer = null;
 
   function setUnavailable(message) {
-    led.className = 'status-led is-offline';
+    led.className = 'status-led';
     label.textContent = 'DATA UNAVAILABLE';
     state.textContent = 'Veri alınamıyor';
     description.textContent = message || 'Durum servisine şu anda ulaşılamıyor.';
