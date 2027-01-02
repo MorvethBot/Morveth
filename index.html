@@ -15,6 +15,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="intro.css">
+<link rel="stylesheet" href="status.css">
 </head>
 <body>
 <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -23,6 +25,33 @@
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="particles" aria-hidden="true"></canvas>
 <div class="cursor-glow" aria-hidden="true"></div>
+
+<div class="morveth-boot" id="morvethBoot" role="status" aria-live="polite">
+  <div class="boot-grid" aria-hidden="true"></div>
+  <div class="boot-scanline" aria-hidden="true"></div>
+  <div class="boot-corner boot-corner-tl">MV / CORE-09</div>
+  <div class="boot-corner boot-corner-tr">SECURE CONNECTION</div>
+  <div class="boot-center">
+    <div class="boot-emblem">
+      <span class="boot-orbit boot-orbit-a"></span>
+      <span class="boot-orbit boot-orbit-b"></span>
+      <img src="logo.png" alt="" width="76" height="76">
+    </div>
+    <div class="boot-kicker"><span></span> SYSTEM INITIALIZATION</div>
+    <div class="boot-wordmark">MORVETH<em>.</em></div>
+    <p class="boot-subtitle">THE CONTROL SYSTEM FOR YOUR SERVER</p>
+    <div class="boot-progress"><span></span></div>
+    <div class="boot-status-row">
+      <span id="bootStatusText">ESTABLISHING SECURE SESSION</span>
+      <span class="boot-status-online">CORE READY</span>
+    </div>
+  </div>
+  <div class="boot-bottom">
+    <span>MV SYSTEMS <i> / </i> BUILD 9.3</span>
+    <button id="bootSkip" type="button">SKIP INTRO <span>↗</span></button>
+  </div>
+</div>
+
 
 <nav class="nav-shell" aria-label="Ana gezinme">
   <a class="brand" href="index.html" aria-label="Morveth ana sayfa"><span class="brand-mark">M</span><span>MORVETH<span class="brand-dot">.</span></span></a>
@@ -77,6 +106,52 @@
   <div class="metric"><strong data-count="12">12</strong><span>log kategorisi</span></div>
   <div class="metric"><strong data-count="8">8</strong><span>AI davranış stili</span></div>
 </section>
+
+<section class="live-status section-wrap reveal" id="liveStatus" aria-labelledby="liveStatusTitle">
+  <div class="live-status-heading">
+    <div>
+      <span class="eyebrow eyebrow-muted">MORVETH NETWORK / REAL-TIME TELEMETRY</span>
+      <h2 id="liveStatusTitle">Live <em>Status.</em></h2>
+      <p>Morveth'in Discord bağlantısından alınan anlık sistem durumu.</p>
+    </div>
+    <button class="status-refresh" id="statusRefresh" type="button" aria-label="Durumu yenile">
+      <span aria-hidden="true">↻</span> REFRESH
+    </button>
+  </div>
+  <div class="status-console">
+    <div class="status-console-top">
+      <div class="status-node"><span class="status-led" id="statusLed"></span><span id="statusLabel">BAĞLANIYOR</span></div>
+      <span class="status-updated" id="statusUpdated">İLK KONTROL BEKLENİYOR</span>
+    </div>
+    <div class="status-metrics">
+      <article class="status-metric status-metric-primary">
+        <span class="status-metric-label">BOT DURUMU</span>
+        <strong id="statusState">Kontrol ediliyor</strong>
+        <small id="statusDescription">API bağlantısı kuruluyor.</small>
+      </article>
+      <article class="status-metric">
+        <span class="status-metric-label">GATEWAY LATENCY</span>
+        <strong id="statusLatency">— <small>ms</small></strong>
+        <small>Discord bağlantı gecikmesi</small>
+      </article>
+      <article class="status-metric">
+        <span class="status-metric-label">CONNECTED SERVERS</span>
+        <strong id="statusGuilds">—</strong>
+        <small>Botun bağlı olduğu sunucular</small>
+      </article>
+      <article class="status-metric">
+        <span class="status-metric-label">PROCESS UPTIME</span>
+        <strong id="statusUptime">—</strong>
+        <small>Son bot başlangıcından beri</small>
+      </article>
+    </div>
+    <div class="status-console-foot">
+      <span><i></i> PUBLIC SYSTEM MONITOR</span>
+      <span id="statusNextCheck">OTOMATİK YENİLEME: 30 SN</span>
+    </div>
+  </div>
+</section>
+
 <section class="section-wrap section-space explore"><div class="section-heading reveal"><div><span class="eyebrow eyebrow-muted">KEŞFET</span><h2>Nereden başlamak<br><em>istersin?</em></h2></div></div><div class="feature-grid"><a class="feature-card reveal" href="ozellikler.html"><div class="feature-card-top"><span class="feature-index">ÖZELLIKLER</span><span class="feature-glyph">⌁</span></div><h3>Özellikler ↗</h3><p>Güvenlik, moderasyon, destek, ses, ekonomi ve oyun modülleri.</p></a><a class="feature-card reveal" href="koruma.html"><div class="feature-card-top"><span class="feature-index">KORUMA</span><span class="feature-glyph">⛨</span></div><h3>Koruma ↗</h3><p>18 koruma modülü ve ayrı log akışları.</p></a><a class="feature-card reveal" href="yapay-zeka.html"><div class="feature-card-top"><span class="feature-index">YAPAY ZEKÂ</span><span class="feature-glyph">✳</span></div><h3>Yapay Zekâ ↗</h3><p>8 davranış stili ve AI komutları.</p></a><a class="feature-card reveal" href="komutlar.html"><div class="feature-card-top"><span class="feature-index">KOMUTLAR</span><span class="feature-glyph">⌘</span></div><h3>Komutlar ↗</h3><p>Aranabilir 173 komut girdisi.</p></a><a class="feature-card reveal" href="sss.html"><div class="feature-card-top"><span class="feature-index">SSS & PLUS</span><span class="feature-glyph">?</span></div><h3>SSS & Plus ↗</h3><p>Merak edilenler ve Morveth Plus.</p></a><a class="feature-card reveal" href="gizlilik.html"><div class="feature-card-top"><span class="feature-index">GIZLILIK</span><span class="feature-glyph">◈</span></div><h3>Gizlilik ↗</h3><p>Botun hangi bilgileri ne için işlediği.</p></a></div></section>
 <section class="final-cta section-wrap reveal">
   <div class="final-cta-inner"><span class="eyebrow">YOUR SERVER. YOUR RULES.</span><h2>Sunucunu bir üst<br><em>seviyeye taşı.</em></h2><p>Morveth'in sistemlerini keşfet, komut kütüphanesini incele ve destek topluluğuna katıl.</p><a class="button button-primary" href="https://discord.gg/UtMTwwHa5g" target="_blank" rel="noopener">Destek sunucusuna katıl <span>↗</span></a></div>
@@ -90,5 +165,7 @@
 <script src="effects.js"></script>
 <script src="dashboard-config.js"></script>
 <script src="site-auth.js"></script>
+<script src="intro.js" defer></script>
+<script src="status.js" defer></script>
 </body>
 </html>
