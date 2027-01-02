@@ -27,7 +27,7 @@
   document.body.classList.add('boot-lock');
   requestAnimationFrame(() => screen.classList.add('boot-active'));
 
-  const messages = ['ESTABLISHING SECURE SESSION', 'LOADING CONTROL MODULES', 'MORVETH CORE ONLINE'];
+  const messages = ['ESTABLISHING SECURE SESSION', 'LOADING CONTROL MODULES', 'MORVETH INTERFACE READY'];
   let messageIndex = 0;
   const messageTimer = window.setInterval(() => {
     messageIndex = Math.min(messageIndex + 1, messages.length - 1);
