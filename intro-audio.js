@@ -16,6 +16,7 @@
   let touchStartY = null;
   let audio = null;
   let playbackStarted = false;
+  let playPending = false;
   let retryArmed = false;
   let finished = false;
 
@@ -38,7 +39,7 @@
   }
 
   function playIntro() {
-    if (finished || playbackStarted) return;
+    if (finished || playbackStarted || playPending) return;
 
     if (!audio) {
       audio = new Audio(AUDIO_SRC);
@@ -47,17 +48,21 @@
       audio.addEventListener('error', cleanup, { once: true });
     }
 
+    playPending = true;
     const playRequest = audio.play();
     if (!playRequest || typeof playRequest.then !== 'function') {
+      playPending = false;
       playbackStarted = true;
       markPlayed();
       return;
     }
 
     playRequest.then(() => {
+      playPending = false;
       playbackStarted = true;
       markPlayed();
     }).catch(error => {
+      playPending = false;
       // Some browsers do not count scrolling as permission to start audio.
       // In that case, retry on the next explicit tap/click/key press.
       if (error && error.name === 'NotAllowedError') {
