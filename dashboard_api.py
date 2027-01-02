@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import os
 import logging
+import math
+import time
 from urllib.parse import urlparse
 
 import aiohttp
@@ -79,6 +81,35 @@ def _bearer(request: web.Request) -> str:
 
 async def health(request: web.Request):
     return web.json_response({"ok": True, "service": "morveth-dashboard-api"})
+
+
+async def public_status(request: web.Request):
+    """Public, read-only telemetry for the website status panel."""
+    bot = request.app["bot"]
+    online = bool(bot.is_ready())
+
+    latency_ms = None
+    if online:
+        try:
+            latency = float(bot.latency)
+            if math.isfinite(latency) and latency >= 0:
+                latency_ms = round(latency * 1000)
+        except (TypeError, ValueError, AttributeError):
+            latency_ms = None
+
+    started_at = getattr(bot, "_morveth_status_started_at", None)
+    uptime_seconds = 0
+    if started_at is not None:
+        uptime_seconds = max(0, int(time.monotonic() - started_at))
+
+    return web.json_response({
+        "ok": True,
+        "online": online,
+        "state": "online" if online else "starting",
+        "latency_ms": latency_ms,
+        "guild_count": len(bot.guilds) if online else 0,
+        "uptime_seconds": uptime_seconds,
+    })
 
 
 async def oauth_exchange(request: web.Request):
@@ -203,8 +234,11 @@ async def start_dashboard_api(bot):
     app = web.Application(middlewares=[_cors])
     app["allowed_origin"] = allowed_origin
     app["bot"] = bot
+    if not hasattr(bot, "_morveth_status_started_at"):
+        bot._morveth_status_started_at = time.monotonic()
     app.router.add_route("OPTIONS", "/{tail:.*}", lambda request: web.Response(status=204))
     app.router.add_get("/api/health", health)
+    app.router.add_get("/api/status", public_status)
     app.router.add_post("/api/oauth/exchange", oauth_exchange)
     app.router.add_get("/api/session", session_info)
 
